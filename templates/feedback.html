@@ -1,0 +1,518 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Feedback | Smart Finance</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/feedback.css') }}">
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <!-- ================= SIDEBAR ================= -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+
+                <div class="brand-icon">
+                    💰
+                </div>
+
+                <div>
+                    <h2>SMART FINANCE</h2>
+                    <span>Financial Intelligence</span>
+                </div>
+
+            </div>
+
+
+            <nav class="sidebar-menu">
+
+                <div class="menu-title">
+                    MAIN MENU
+                </div>
+
+                <a href="{{ url_for('dashboard') }}">
+                    <span class="menu-icon">⌂</span>
+                    Dashboard
+                </a>
+
+                <a href="{{ url_for('add_transaction') }}">
+                    <span class="menu-icon">💳</span>
+                    Transactions
+                </a>
+
+                <a href="{{ url_for('budget') }}">
+                    <span class="menu-icon">▣</span>
+                    Budget
+                </a>
+
+                <a href="{{ url_for('investment') }}">
+                    <span class="menu-icon">📈</span>
+                    Investments
+                </a>
+
+                <a href="{{ url_for('goals') }}">
+                    <span class="menu-icon">🎯</span>
+                    Goals
+                </a>
+
+
+                <div class="menu-title">
+                    INTELLIGENCE
+                </div>
+
+                <a href="{{ url_for('spending_analysis') }}">
+                    <span class="menu-icon">◈</span>
+                    Spending Analysis
+                </a>
+
+                <a href="{{ url_for('financial_health') }}">
+                    <span class="menu-icon">❤️</span>
+                    Financial Health
+                </a>
+
+                <a href="{{ url_for('expense_prediction') }}">
+                    <span class="menu-icon">◇</span>
+                    Expense Prediction
+                </a>
+
+                <a href="{{ url_for('savings_planner') }}">
+                    <span class="menu-icon">◆</span>
+                    Savings Planner
+                </a>
+
+
+                <div class="menu-title">
+                    AI SYSTEM
+                </div>
+
+                <a href="{{ url_for('finance_chat') }}">
+                    <span class="menu-icon">🤖</span>
+                    JARVIS Assistant
+                </a>
+
+                <a href="{{ url_for('notifications') }}">
+                    <span class="menu-icon">🔔</span>
+                    Notifications
+                </a>
+
+
+                <div class="menu-title">
+                    ACCOUNT
+                </div>
+
+                <a href="{{ url_for('profile') }}">
+                    <span class="menu-icon">👤</span>
+                    Profile
+                </a>
+
+                <a href="{{ url_for('feedback') }}" class="active">
+                    <span class="menu-icon">💬</span>
+                    Feedback
+                </a>
+
+                <a href="{{ url_for('logout') }}" class="logout-link">
+                    <span class="menu-icon">↪</span>
+                    Logout
+                </a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- ================= MAIN ================= -->
+
+        <main class="main">
+
+            <!-- HEADER -->
+
+            <header class="page-header">
+
+                <div>
+
+                    <span class="page-label">
+                        SMART FINANCE // USER EXPERIENCE
+                    </span>
+
+                    <h1>
+                        Feedback
+                    </h1>
+
+                    <p>
+                        Help us improve your Smart Finance experience.
+                    </p>
+
+                </div>
+
+                <div class="header-badge">
+                    💬 YOUR VOICE MATTERS
+                </div>
+
+            </header>
+
+
+            <!-- ================= CONTENT ================= -->
+
+            <section class="feedback-layout">
+
+
+                <!-- LEFT INFORMATION -->
+
+                <div class="feedback-info">
+
+                    <div class="info-card main-info">
+
+                        <div class="info-icon">
+                            💡
+                        </div>
+
+                        <h2>
+                            We Value Your Feedback
+                        </h2>
+
+                        <p>
+                            Your feedback helps us improve Smart Finance
+                            and build better financial management tools.
+                        </p>
+
+                        <div class="feature-list">
+
+                            <div>
+                                <span>✓</span>
+                                Improve application features
+                            </div>
+
+                            <div>
+                                <span>✓</span>
+                                Fix problems and usability issues
+                            </div>
+
+                            <div>
+                                <span>✓</span>
+                                Understand your requirements
+                            </div>
+
+                            <div>
+                                <span>✓</span>
+                                Create a better financial experience
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-card">
+
+                        <div class="small-info-icon">
+                            ⭐
+                        </div>
+
+                        <div>
+                            <h3>
+                                Rate Your Experience
+                            </h3>
+
+                            <p>
+                                Tell us how useful Smart Finance has been
+                                for managing your finances.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-card">
+
+                        <div class="small-info-icon">
+                            🔒
+                        </div>
+
+                        <div>
+                            <h3>
+                                Your Feedback Is Private
+                            </h3>
+
+                            <p>
+                                Your feedback is associated with your account
+                                and is used only to improve the application.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================= FORM ================= -->
+
+                <div class="feedback-card">
+
+                    <div class="feedback-card-header">
+
+                        <div class="feedback-icon">
+                            💬
+                        </div>
+
+                        <div>
+                            <h2>
+                                Share Your Feedback
+                            </h2>
+
+                            <p>
+                                Complete the form below.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+
+                    {% if messages %}
+
+                    {% for category, message in messages %}
+
+                    <div class="flash-message {{ category }}">
+                        {{ message }}
+                    </div>
+
+                    {% endfor %}
+
+                    {% endif %}
+
+                    {% endwith %}
+
+
+                    <form method="POST" action="{{ url_for('feedback') }}" class="feedback-form">
+
+
+                        <!-- RATING -->
+
+                        <div class="form-group">
+
+                            <label>
+                                How would you rate Smart Finance?
+                            </label>
+
+                            <div class="rating-container">
+
+                                <label class="rating-option">
+
+                                    <input type="radio" name="rating" value="1" required>
+
+                                    <span>1</span>
+
+                                    <small>Very Poor</small>
+
+                                </label>
+
+
+                                <label class="rating-option">
+
+                                    <input type="radio" name="rating" value="2">
+
+                                    <span>2</span>
+
+                                    <small>Poor</small>
+
+                                </label>
+
+
+                                <label class="rating-option">
+
+                                    <input type="radio" name="rating" value="3">
+
+                                    <span>3</span>
+
+                                    <small>Average</small>
+
+                                </label>
+
+
+                                <label class="rating-option">
+
+                                    <input type="radio" name="rating" value="4">
+
+                                    <span>4</span>
+
+                                    <small>Good</small>
+
+                                </label>
+
+
+                                <label class="rating-option">
+
+                                    <input type="radio" name="rating" value="5">
+
+                                    <span>5</span>
+
+                                    <small>Excellent</small>
+
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- CATEGORY -->
+
+                        <div class="form-group">
+
+                            <label for="category">
+                                Feedback Category
+                            </label>
+
+                            <select id="category" name="category" required>
+
+                                <option value="">
+                                    Select a category
+                                </option>
+
+                                <option value="General">
+                                    General Feedback
+                                </option>
+
+                                <option value="Feature">
+                                    Feature Request
+                                </option>
+
+                                <option value="Bug">
+                                    Bug / Problem
+                                </option>
+
+                                <option value="UI/UX">
+                                    UI / UX
+                                </option>
+
+                                <option value="Performance">
+                                    Performance
+                                </option>
+
+                                <option value="AI Assistant">
+                                    JARVIS AI Assistant
+                                </option>
+
+                                <option value="Reports">
+                                    Reports / Export
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- MESSAGE -->
+
+                        <div class="form-group">
+
+                            <label for="message">
+                                Your Feedback
+                            </label>
+
+                            <textarea id="message" name="message" rows="7" maxlength="1000"
+                                placeholder="Tell us what you like, what can be improved, or what features you would like to see..."
+                                required></textarea>
+
+                            <div class="character-count">
+                                Maximum 1000 characters
+                            </div>
+
+                        </div>
+
+
+                        <!-- SUBMIT -->
+
+                        <button type="submit" class="submit-btn">
+
+                            <span>
+                                🚀
+                            </span>
+
+                            Submit Feedback
+
+                            <strong>
+                                →
+                            </strong>
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= FOOTER ================= -->
+
+            <footer class="footer">
+
+                <div>
+
+                    <span class="footer-icon">
+                        💰
+                    </span>
+
+                    <strong>
+                        SMART FINANCE
+                    </strong>
+
+                </div>
+
+                <p>
+                    Smart Finance Insights • Feedback Center
+                </p>
+
+                <span>
+                    SYSTEM STATUS: ONLINE
+                </span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <script>
+
+        const messageBox = document.getElementById("message");
+
+        if (messageBox) {
+
+            messageBox.addEventListener("input", function () {
+
+                const count =
+                    this.value.length;
+
+                const counter =
+                    document.querySelector(".character-count");
+
+                if (counter) {
+
+                    counter.innerText =
+                        count + " / 1000 characters";
+
+                }
+
+            });
+
+        }
+
+    </script>
+
+</body>
+
+</html>
+```

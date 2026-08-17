@@ -1,0 +1,234 @@
+<!-- ============================================================
+     COMMON SIDEBAR
+     File: templates/_sidebar.html
+============================================================ -->
+
+<nav class="sidebar-menu">
+
+
+    <!-- ========================================================
+         MAIN
+    ========================================================= -->
+
+    <div class="menu-section">
+
+        <p class="menu-title">MAIN</p>
+
+
+        <!-- Dashboard -->
+
+        <a href="/dashboard" class="{% if request.path == '/dashboard' %}active{% endif %}">
+
+            <span class="menu-icon">🏠</span>
+
+            <span>Dashboard</span>
+
+        </a>
+
+
+        <!-- Transactions -->
+
+        <a href="/add_transaction" class="{% if request.path == '/add_transaction' %}active{% endif %}">
+
+            <span class="menu-icon">💰</span>
+
+            <span>Transactions</span>
+
+        </a>
+
+
+        <!-- Budget -->
+
+        <a href="/budget" class="{% if request.path == '/budget' %}active{% endif %}">
+
+            <span class="menu-icon">💳</span>
+
+            <span>Budget</span>
+
+        </a>
+
+
+        <!-- Investments -->
+
+        <a href="/investment" class="{% if request.path == '/investment' %}active{% endif %}">
+
+            <span class="menu-icon">📈</span>
+
+            <span>Investments</span>
+
+        </a>
+
+
+        <!-- Goals -->
+
+        <a href="/goals" class="{% if request.path == '/goals' %}active{% endif %}">
+
+            <span class="menu-icon">🎯</span>
+
+            <span>Goals</span>
+
+        </a>
+
+
+        <!-- Bills -->
+
+        <a href="/bills" class="{% if request.path == '/bills' %}active{% endif %}">
+
+            <span class="menu-icon">🧾</span>
+
+            <span>Bills & Subscriptions</span>
+
+        </a>
+
+    </div>
+
+
+
+    <!-- ========================================================
+         ANALYTICS
+    ========================================================= -->
+
+    <div class="menu-section">
+
+        <p class="menu-title">ANALYTICS</p>
+
+
+        <!-- Spending Analysis -->
+
+        <a href="/spending_analysis" class="{% if request.path == '/spending_analysis' %}active{% endif %}">
+
+            <span class="menu-icon">📊</span>
+
+            <span>Spending Analysis</span>
+
+        </a>
+
+
+        <!-- Financial Health -->
+
+        <a href="/financial_health" class="{% if request.path == '/financial_health' %}active{% endif %}">
+
+            <span class="menu-icon">❤️</span>
+
+            <span>Financial Health</span>
+
+        </a>
+
+
+        <!-- Expense Prediction -->
+
+        <a href="/expense_prediction" class="{% if request.path == '/expense_prediction' %}active{% endif %}">
+
+            <span class="menu-icon">🔮</span>
+
+            <span>Expense Prediction</span>
+
+        </a>
+
+
+        <!-- Savings Planner -->
+
+        <a href="/savings_planner" class="{% if request.path == '/savings_planner' %}active{% endif %}">
+
+            <span class="menu-icon">💰</span>
+
+            <span>Savings Planner</span>
+
+        </a>
+
+    </div>
+
+
+
+    <!-- ========================================================
+         SMART TOOLS
+    ========================================================= -->
+
+    <div class="menu-section">
+
+        <p class="menu-title">SMART TOOLS</p>
+
+
+        <!-- AI Assistant -->
+
+        <a href="/finance_chat" class="{% if request.path == '/finance_chat' %}active{% endif %}">
+
+            <span class="menu-icon">🤖</span>
+
+            <span>AI Assistant</span>
+
+        </a>
+
+
+        <!-- Admin Feedback -->
+
+        <a href="/admin/feedback" class="{% if request.path == '/admin/feedback' %}active{% endif %}">
+
+            <span class="menu-icon">💬</span>
+
+            <span>Admin Feedback</span>
+
+        </a>
+
+
+        <!-- Feedback -->
+
+        <a href="/feedback" class="{% if request.path == '/feedback' %}active{% endif %}">
+
+            <span class="menu-icon">💬</span>
+
+            <span>Feedback</span>
+
+        </a>
+
+
+        <!-- Reports -->
+
+        <a href="/reports" class="{% if request.path == '/reports' %}active{% endif %}">
+
+            <span class="menu-icon">📑</span>
+
+            <span>Reports</span>
+
+        </a>
+
+
+        <!-- Notifications -->
+
+        <a href="/notifications" class="{% if request.path == '/notifications' %}active{% endif %}">
+
+            <span class="menu-icon">🔔</span>
+
+            <span>Notifications</span>
+
+        </a>
+
+
+        <!-- Profile -->
+
+        <a href="/profile" class="{% if request.path == '/profile' %}active{% endif %}">
+
+            <span class="menu-icon">👤</span>
+
+            <span>Profile</span>
+
+        </a>
+
+    </div>
+
+
+
+    <!-- ========================================================
+         LOGOUT
+    ========================================================= -->
+
+    <a href="/logout" class="logout-link">
+
+        <span class="menu-icon">🚪</span>
+
+        <span>Logout</span>
+
+    </a>
+
+
+</nav>

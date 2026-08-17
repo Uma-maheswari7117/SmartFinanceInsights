@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Expense Prediction | Smart Finance</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/expense.css') }}">
+
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+
+                <div class="brand-icon">
+                    💰
+                </div>
+
+                <div>
+                    <h2>Smart Finance</h2>
+                    <span>Financial Intelligence</span>
+                </div>
+
+            </div>
+
+
+            <nav class="sidebar-menu">
+
+                <div class="menu-title">
+                    MAIN
+                </div>
+
+                <a href="/dashboard">
+                    <span class="menu-icon">🏠</span>
+                    Dashboard
+                </a>
+
+                <a href="/add_transaction">
+                    <span class="menu-icon">💰</span>
+                    Transactions
+                </a>
+
+                <a href="/budget">
+                    <span class="menu-icon">📊</span>
+                    Budget
+                </a>
+
+                <a href="/investment">
+                    <span class="menu-icon">📈</span>
+                    Investments
+                </a>
+
+                <a href="/goals">
+                    <span class="menu-icon">🎯</span>
+                    Goals
+                </a>
+
+
+                <div class="menu-title">
+                    ANALYTICS
+                </div>
+
+                <a href="/spending_analysis">
+                    <span class="menu-icon">📊</span>
+                    Spending Analysis
+                </a>
+
+                <a href="/financial_health">
+                    <span class="menu-icon">❤️</span>
+                    Financial Health
+                </a>
+
+                <a href="/expense_prediction" class="active">
+                    <span class="menu-icon">🔮</span>
+                    Expense Prediction
+                </a>
+
+                <a href="/savings_planner">
+                    <span class="menu-icon">💰</span>
+                    Savings Planner
+                </a>
+
+
+                <div class="menu-title">
+                    SMART TOOLS
+                </div>
+
+                <a href="/finance_chat">
+                    <span class="menu-icon">🤖</span>
+                    AI Finance Assistant
+                </a>
+
+                <a href="/notifications">
+                    <span class="menu-icon">🔔</span>
+                    Notifications
+                </a>
+
+                <a href="/profile">
+                    <span class="menu-icon">👤</span>
+                    Profile
+                </a>
+
+                <a href="/logout" class="logout-link">
+                    <span class="menu-icon">🚪</span>
+                    Logout
+                </a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+        <main class="main">
+
+
+            <!-- =================================================
+             HEADER
+        ================================================== -->
+
+            <header class="expense-header">
+
+                <div>
+
+                    <div class="small-label">
+                        SMART FINANCE • AI ANALYTICS
+                    </div>
+
+                    <h1>
+                        🔮 Expense Prediction
+                    </h1>
+
+                    <p>
+                        Understand your spending patterns and predict
+                        your future expenses before they happen.
+                    </p>
+
+                </div>
+
+
+                <div class="ai-active">
+
+                    <span></span>
+
+                    AI Prediction Active
+
+                </div>
+
+            </header>
+
+
+
+            <!-- =================================================
+             HERO FORECAST
+        ================================================== -->
+
+            <section class="forecast-hero">
+
+                <div class="forecast-main">
+
+                    <div class="forecast-icon">
+                        🔮
+                    </div>
+
+                    <div>
+
+                        <span class="forecast-label">
+                            NEXT MONTH PREDICTED EXPENSE
+                        </span>
+
+                        <h2>
+                            ₹{{ predicted_expense }}
+                        </h2>
+
+                        <p>
+                            Estimated spending based on your
+                            current financial activity.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="forecast-meta">
+
+                    {% if predicted_expense > current_expense %}
+
+                    <div class="trend-icon trend-up">
+                        ↗
+                    </div>
+
+                    <div>
+
+                        <span>
+                            EXPECTED TREND
+                        </span>
+
+                        <strong class="trend-up-text">
+                            Increasing
+                        </strong>
+
+                        <small>
+                            ₹{{ difference }} higher
+                        </small>
+
+                    </div>
+
+                    {% elif predicted_expense < current_expense %} <div class="trend-icon trend-down">
+                        ↘
+                </div>
+
+                <div>
+
+                    <span>
+                        EXPECTED TREND
+                    </span>
+
+                    <strong class="trend-down-text">
+                        Decreasing
+                    </strong>
+
+                    <small>
+                        Lower than current spending
+                    </small>
+
+                </div>
+
+                {% else %}
+
+                <div class="trend-icon trend-stable">
+                    →
+                </div>
+
+                <div>
+
+                    <span>
+                        EXPECTED TREND
+                    </span>
+
+                    <strong class="trend-stable-text">
+                        Stable
+                    </strong>
+
+                    <small>
+                        Spending remains consistent
+                    </small>
+
+                </div>
+
+                {% endif %}
+
+    </div>
+
+
+    <div class="confidence-box">
+
+        <span>
+            PREDICTION CONFIDENCE
+        </span>
+
+        <strong>
+            87%
+        </strong>
+
+        <div class="confidence-bar">
+
+            <div style="width:87%;"></div>
+
+        </div>
+
+        <small>
+            Based on available spending data
+        </small>
+
+    </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+             SUMMARY CARDS
+        ================================================== -->
+
+    <section class="expense-stat-grid">
+
+
+        <div class="expense-stat-card">
+
+            <div class="stat-icon current-icon">
+                💸
+            </div>
+
+            <div>
+
+                <span>
+                    Current Expense
+                </span>
+
+                <h2>
+                    ₹{{ current_expense }}
+                </h2>
+
+                <small>
+                    Current monthly spending
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <div class="expense-stat-card">
+
+            <div class="stat-icon prediction-icon">
+                🤖
+            </div>
+
+            <div>
+
+                <span>
+                    AI Prediction
+                </span>
+
+                <h2>
+                    ₹{{ predicted_expense }}
+                </h2>
+
+                <small>
+                    Forecasted expense
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <div class="expense-stat-card">
+
+            <div class="stat-icon change-icon">
+                📊
+            </div>
+
+            <div>
+
+                <span>
+                    Expected Change
+                </span>
+
+                <h2>
+                    ₹{{ difference }}
+                </h2>
+
+                <small>
+                    Difference from current
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <div class="expense-stat-card">
+
+            <div class="stat-icon opportunity-icon">
+                💡
+            </div>
+
+            <div>
+
+                <span>
+                    Spending Opportunity
+                </span>
+
+                <h2>
+                    Control
+                </h2>
+
+                <small>
+                    Reduce unnecessary expenses
+                </small>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+             PREDICTION + RISK
+        ================================================== -->
+
+    <section class="two-column">
+
+
+        <!-- PREDICTION ANALYSIS -->
+
+        <div class="expense-card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2>
+                        📈 Spending Forecast
+                    </h2>
+
+                    <p>
+                        Current spending compared with the
+                        predicted amount.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="forecast-bars">
+
+
+                <div class="bar-item">
+
+                    <div class="bar-label">
+
+                        <span>
+                            Current Expense
+                        </span>
+
+                        <strong>
+                            ₹{{ current_expense }}
+                        </strong>
+
+                    </div>
+
+                    <div class="bar-background">
+
+                        <div class="bar-current" style="width:100%;">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="bar-item">
+
+                    <div class="bar-label">
+
+                        <span>
+                            Predicted Expense
+                        </span>
+
+                        <strong>
+                            ₹{{ predicted_expense }}
+                        </strong>
+
+                    </div>
+
+                    <div class="bar-background">
+
+                        {% if current_expense > 0 %}
+
+                        <div class="bar-predicted"
+                            style="width:{{ ((predicted_expense / current_expense) * 100) if ((predicted_expense / current_expense) * 100) < 100 else 100 }}%;">
+                        </div>
+
+                        {% else %}
+
+                        <div class="bar-predicted" style="width:0%;">
+                        </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            {% if predicted_expense > current_expense %}
+
+            <div class="alert-box warning">
+
+                <div class="alert-icon">
+                    ⚠️
+                </div>
+
+                <div>
+
+                    <h3>
+                        Spending May Increase
+                    </h3>
+
+                    <p>
+                        Your predicted expense is higher than your
+                        current spending. Review unnecessary purchases
+                        before the next month begins.
+                    </p>
+
+                </div>
+
+            </div>
+
+            {% elif predicted_expense < current_expense %} <div class="alert-box success">
+
+                <div class="alert-icon">
+                    ✅
+                </div>
+
+                <div>
+
+                    <h3>
+                        Positive Spending Trend
+                    </h3>
+
+                    <p>
+                        Your predicted expense is lower than your
+                        current spending. Continue your current
+                        financial habits.
+                    </p>
+
+                </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="alert-box stable">
+
+            <div class="alert-icon">
+                📊
+            </div>
+
+            <div>
+
+                <h3>
+                    Stable Spending
+                </h3>
+
+                <p>
+                    Your predicted spending is expected to remain
+                    close to your current level.
+                </p>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+        </div>
+
+
+
+        <!-- RISK -->
+
+        <div class="expense-card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2>
+                        🛡️ Spending Risk
+                    </h2>
+
+                    <p>
+                        Estimated risk based on predicted spending.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            {% if predicted_expense > current_expense * 1.20 %}
+
+            <div class="risk-display high">
+
+                <div class="risk-circle">
+                    HIGH
+                </div>
+
+                <h3>
+                    High Spending Risk
+                </h3>
+
+                <p>
+                    Your predicted expenses are significantly higher
+                    than your current spending.
+                </p>
+
+            </div>
+
+            {% elif predicted_expense > current_expense %}
+
+            <div class="risk-display medium">
+
+                <div class="risk-circle">
+                    MEDIUM
+                </div>
+
+                <h3>
+                    Moderate Spending Risk
+                </h3>
+
+                <p>
+                    Your expenses may increase next month.
+                    Consider reviewing discretionary spending.
+                </p>
+
+            </div>
+
+            {% else %}
+
+            <div class="risk-display low">
+
+                <div class="risk-circle">
+                    LOW
+                </div>
+
+                <h3>
+                    Low Spending Risk
+                </h3>
+
+                <p>
+                    Your predicted spending appears to be under
+                    control.
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+             CATEGORY FORECAST
+        ================================================== -->
+
+    <section class="expense-card">
+
+        <div class="card-header">
+
+            <div>
+
+                <h2>
+                    📂 Category Expense Forecast
+                </h2>
+
+                <p>
+                    Predicted spending for your major categories.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="category-grid">
+
+
+            <div class="category-card food">
+
+                <div class="category-top">
+
+                    <div class="category-icon">
+                        🍔
+                    </div>
+
+                    <span>
+                        FOOD
+                    </span>
+
+                </div>
+
+                <h2>
+                    ₹{{ food_prediction }}
+                </h2>
+
+                <p>
+                    Predicted food expenses
+                </p>
+
+                <div class="category-status">
+                    Monitor spending
+                </div>
+
+            </div>
+
+
+
+            <div class="category-card travel">
+
+                <div class="category-top">
+
+                    <div class="category-icon">
+                        🚗
+                    </div>
+
+                    <span>
+                        TRAVEL
+                    </span>
+
+                </div>
+
+                <h2>
+                    ₹{{ travel_prediction }}
+                </h2>
+
+                <p>
+                    Predicted travel expenses
+                </p>
+
+                <div class="category-status">
+                    Plan ahead
+                </div>
+
+            </div>
+
+
+
+            <div class="category-card shopping">
+
+                <div class="category-top">
+
+                    <div class="category-icon">
+                        🛒
+                    </div>
+
+                    <span>
+                        SHOPPING
+                    </span>
+
+                </div>
+
+                <h2>
+                    ₹{{ shopping_prediction }}
+                </h2>
+
+                <p>
+                    Predicted shopping expenses
+                </p>
+
+                <div class="category-status">
+                    Avoid impulse purchases
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+             INSIGHTS
+        ================================================== -->
+
+    <section class="two-column">
+
+
+        <!-- AI ANALYSIS -->
+
+        <div class="expense-card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2>
+                        🧠 AI Spending Insights
+                    </h2>
+
+                    <p>
+                        What your prediction tells you.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="insight-list">
+
+
+                <div class="insight-item">
+
+                    <div class="insight-number">
+                        01
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Monitor Food Spending
+                        </strong>
+
+                        <p>
+                            Frequent food purchases can increase
+                            monthly discretionary spending.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="insight-item">
+
+                    <div class="insight-number">
+                        02
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Plan Travel Expenses
+                        </strong>
+
+                        <p>
+                            Prepare for transportation and travel
+                            expenses before they occur.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="insight-item">
+
+                    <div class="insight-number">
+                        03
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Control Shopping
+                        </strong>
+
+                        <p>
+                            Review non-essential purchases and avoid
+                            impulse spending.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- FORECAST SUMMARY -->
+
+        <div class="expense-card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2>
+                        📋 Forecast Summary
+                    </h2>
+
+                    <p>
+                        Quick overview of your financial forecast.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="summary-list">
+
+                <div class="summary-row">
+
+                    <span>
+                        Current Expense
+                    </span>
+
+                    <strong>
+                        ₹{{ current_expense }}
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>
+                        Predicted Expense
+                    </span>
+
+                    <strong>
+                        ₹{{ predicted_expense }}
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>
+                        Expected Difference
+                    </span>
+
+                    <strong>
+                        ₹{{ difference }}
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-divider"></div>
+
+
+                <div class="summary-row final">
+
+                    <span>
+                        Forecast
+                    </span>
+
+                    {% if predicted_expense > current_expense %}
+
+                    <strong class="increase">
+                        Increasing ↗
+                    </strong>
+
+                    {% elif predicted_expense < current_expense %} <strong class="decrease">
+                        Decreasing ↘
+                        </strong>
+
+                        {% else %}
+
+                        <strong class="stable">
+                            Stable →
+                        </strong>
+
+                        {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+             AI RECOMMENDATIONS
+        ================================================== -->
+
+    <section class="ai-card">
+
+        <div class="ai-header">
+
+            <div class="ai-avatar">
+                🤖
+            </div>
+
+            <div>
+
+                <span>
+                    SMART FINANCE AI
+                </span>
+
+                <h2>
+                    Personalized Expense Recommendations
+                </h2>
+
+                <p>
+                    Practical suggestions based on your spending data.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="recommendation-grid">
+
+            {% for s in suggestions %}
+
+            <div class="recommendation">
+
+                <div class="recommendation-icon">
+                    💡
+                </div>
+
+                <div>
+
+                    <h3>
+                        Smart Recommendation
+                    </h3>
+
+                    <p>
+                        {{ s }}
+                    </p>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+
+            {% if not suggestions %}
+
+            <div class="recommendation">
+
+                <div class="recommendation-icon">
+                    ✅
+                </div>
+
+                <div>
+
+                    <h3>
+                        Continue Tracking
+                    </h3>
+
+                    <p>
+                        Keep adding transactions so Smart Finance
+                        can provide more personalized predictions.
+                    </p>
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+             SMART ACTION PLAN
+        ================================================== -->
+
+    <section class="expense-card">
+
+        <div class="card-header">
+
+            <div>
+
+                <h2>
+                    🎯 Smart Expense Action Plan
+                </h2>
+
+                <p>
+                    Simple actions you can take to improve your
+                    financial situation.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="action-grid">
+
+
+            <div class="action-card">
+
+                <div class="action-icon">
+                    📊
+                </div>
+
+                <h3>
+                    Review Spending
+                </h3>
+
+                <p>
+                    Analyze your recent transactions and identify
+                    unnecessary expenses.
+                </p>
+
+                <a href="/spending_analysis">
+                    View Analysis →
+                </a>
+
+            </div>
+
+
+
+            <div class="action-card">
+
+                <div class="action-icon">
+                    💰
+                </div>
+
+                <h3>
+                    Create Budget
+                </h3>
+
+                <p>
+                    Set spending limits for your major expense
+                    categories.
+                </p>
+
+                <a href="/budget">
+                    Manage Budget →
+                </a>
+
+            </div>
+
+
+
+            <div class="action-card">
+
+                <div class="action-icon">
+                    💵
+                </div>
+
+                <h3>
+                    Increase Savings
+                </h3>
+
+                <p>
+                    Turn unnecessary spending into additional
+                    monthly savings.
+                </p>
+
+                <a href="/savings_planner">
+                    Open Savings Planner →
+                </a>
+
+            </div>
+
+
+
+            <div class="action-card">
+
+                <div class="action-icon">
+                    🎯
+                </div>
+
+                <h3>
+                    Track Goals
+                </h3>
+
+                <p>
+                    Direct your savings toward your important
+                    financial goals.
+                </p>
+
+                <a href="/goals">
+                    View Goals →
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+             EXPENSE WELLNESS
+        ================================================== -->
+
+    <section class="expense-card">
+
+        <div class="card-header">
+
+            <div>
+
+                <h2>
+                    💡 Expense Control Checklist
+                </h2>
+
+                <p>
+                    Build healthy spending habits.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="checklist-grid">
+
+
+            <div class="checklist-item">
+
+                <span>✓</span>
+
+                <div>
+
+                    <strong>
+                        Track Every Expense
+                    </strong>
+
+                    <p>
+                        Record your transactions regularly.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="checklist-item">
+
+                <span>✓</span>
+
+                <div>
+
+                    <strong>
+                        Set Category Limits
+                    </strong>
+
+                    <p>
+                        Create monthly limits for discretionary
+                        spending.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="checklist-item">
+
+                <span>✓</span>
+
+                <div>
+
+                    <strong>
+                        Avoid Impulse Purchases
+                    </strong>
+
+                    <p>
+                        Think before spending on non-essential items.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="checklist-item">
+
+                <span>✓</span>
+
+                <div>
+
+                    <strong>
+                        Review Weekly
+                    </strong>
+
+                    <p>
+                        Check your spending at least once every week.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="checklist-item">
+
+                <span>✓</span>
+
+                <div>
+
+                    <strong>
+                        Maintain Emergency Savings
+                    </strong>
+
+                    <p>
+                        Keep money available for unexpected expenses.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="checklist-item">
+
+                <span>✓</span>
+
+                <div>
+
+                    <strong>
+                        Follow Your Budget
+                    </strong>
+
+                    <p>
+                        Keep spending within your planned limits.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+             FOOTER
+        ================================================== -->
+
+    <footer class="expense-footer">
+
+        <p>
+            💰 Smart Finance Insights
+            &nbsp;•&nbsp;
+            AI-powered expense forecasting and financial planning.
+        </p>
+
+    </footer>
+
+
+    </main>
+
+    </div>
+
+</body>
+
+</html>

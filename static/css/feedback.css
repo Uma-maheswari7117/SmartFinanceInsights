@@ -1,0 +1,1449 @@
+
+/* ============================================================
+   SMART FINANCE INSIGHTS
+   FEEDBACK PAGE
+   PROFESSIONAL BLUE / INDIGO THEME
+============================================================ */
+
+
+/* ============================================================
+   GLOBAL
+============================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+
+    background: #f4f7fb;
+
+    color: #172033;
+
+    min-height: 100vh;
+}
+
+
+/* ============================================================
+   LAYOUT
+============================================================ */
+
+.layout {
+    display: flex;
+
+    min-height: 100vh;
+}
+
+
+/* ============================================================
+   SIDEBAR
+============================================================ */
+
+.sidebar {
+    width: 270px;
+
+    height: 100vh;
+
+    position: fixed;
+
+    left: 0;
+    top: 0;
+
+    background:
+        linear-gradient(180deg,
+            #111827 0%,
+            #172554 45%,
+            #312e81 100%);
+
+    color: white;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    box-shadow:
+        8px 0 30px rgba(15, 23, 42, 0.15);
+
+    z-index: 100;
+}
+
+
+/* Scrollbar */
+
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: #6366f1;
+
+    border-radius: 10px;
+}
+
+
+/* ============================================================
+   SIDEBAR BRAND
+============================================================ */
+
+.sidebar-brand {
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    padding: 25px 22px;
+
+    border-bottom:
+        1px solid rgba(255, 255, 255, 0.10);
+}
+
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+
+    background:
+        linear-gradient(135deg,
+            #22c55e,
+            #06b6d4);
+
+    font-size: 24px;
+
+    box-shadow:
+        0 8px 20px rgba(34, 197, 94, 0.25);
+}
+
+
+.sidebar-brand h2 {
+    margin: 0;
+
+    font-size: 19px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.2px;
+}
+
+
+.sidebar-brand span {
+    display: block;
+
+    margin-top: 4px;
+
+    font-size: 11px;
+
+    color: #a5b4fc;
+}
+
+
+/* ============================================================
+   SIDEBAR MENU
+============================================================ */
+
+.sidebar-menu {
+    padding: 20px 14px;
+}
+
+
+.menu-title {
+    margin: 18px 12px 9px;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+
+    color: #94a3b8;
+}
+
+
+.sidebar-menu a {
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    margin: 5px 0;
+
+    padding: 12px 13px;
+
+    border-radius: 12px;
+
+    color: #cbd5e1;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    transition:
+        all 0.25s ease;
+}
+
+
+.sidebar-menu a:hover {
+    color: white;
+
+    background:
+        rgba(255, 255, 255, 0.10);
+
+    transform:
+        translateX(4px);
+}
+
+
+.sidebar-menu a.active {
+    color: white;
+
+    background:
+        linear-gradient(90deg,
+            #6366f1,
+            #8b5cf6);
+
+    box-shadow:
+        0 8px 20px rgba(99, 102, 241, 0.30);
+}
+
+
+/* ============================================================
+   MENU ICON
+============================================================ */
+
+.menu-icon {
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    font-size: 17px;
+
+    background:
+        rgba(255, 255, 255, 0.08);
+
+    flex-shrink: 0;
+}
+
+
+.sidebar-menu a:hover .menu-icon,
+.sidebar-menu a.active .menu-icon {
+    background:
+        rgba(255, 255, 255, 0.18);
+}
+
+
+/* ============================================================
+   LOGOUT
+============================================================ */
+
+.logout-link {
+    margin-top: 20px !important;
+
+    border-top:
+        1px solid rgba(255, 255, 255, 0.08);
+
+    padding-top: 17px !important;
+}
+
+
+/* ============================================================
+   MAIN
+============================================================ */
+
+.main {
+    margin-left: 270px;
+
+    width: calc(100% - 270px);
+
+    min-height: 100vh;
+
+    padding: 40px;
+
+    box-sizing: border-box;
+}
+
+
+/* ============================================================
+   PAGE HEADER
+============================================================ */
+
+.page-header {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 25px;
+
+    margin-bottom: 30px;
+
+    padding-bottom: 25px;
+
+    border-bottom:
+        1px solid #e2e8f0;
+}
+
+
+.page-label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #6366f1;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+}
+
+
+.page-header h1 {
+    margin: 0;
+
+    font-size: 34px;
+
+    font-weight: 800;
+
+    color: #111827;
+}
+
+
+.page-header p {
+    margin-top: 8px;
+
+    font-size: 15px;
+
+    color: #64748b;
+}
+
+
+/* ============================================================
+   HEADER BADGE
+============================================================ */
+
+.header-badge {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 11px 16px;
+
+    border-radius: 12px;
+
+    background:
+        #eef2ff;
+
+    border:
+        1px solid #c7d2fe;
+
+    color: #4f46e5;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.5px;
+
+    white-space: nowrap;
+}
+
+
+/* ============================================================
+   FEEDBACK LAYOUT
+============================================================ */
+
+.feedback-layout {
+    display: grid;
+
+    grid-template-columns:
+        minmax(280px, 0.75fr) minmax(500px, 1.25fr);
+
+    gap: 25px;
+
+    align-items: start;
+}
+
+
+/* ============================================================
+   LEFT INFORMATION
+============================================================ */
+
+.feedback-info {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 18px;
+}
+
+
+/* ============================================================
+   INFO CARD
+============================================================ */
+
+.info-card {
+    background: white;
+
+    border:
+        1px solid #e2e8f0;
+
+    border-radius: 20px;
+
+    padding: 24px;
+
+    box-shadow:
+        0 10px 30px rgba(15, 23, 42, 0.06);
+
+    transition:
+        all 0.25s ease;
+}
+
+
+.info-card:hover {
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 15px 35px rgba(15, 23, 42, 0.09);
+}
+
+
+/* ============================================================
+   MAIN INFO CARD
+============================================================ */
+
+.main-info {
+    background:
+        linear-gradient(145deg,
+            #ffffff,
+            #f8faff);
+}
+
+
+.info-icon {
+    width: 58px;
+    height: 58px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 17px;
+
+    border-radius: 16px;
+
+    background:
+        linear-gradient(135deg,
+            #dbeafe,
+            #ede9fe);
+
+    font-size: 28px;
+}
+
+
+.info-card h2 {
+    margin: 0;
+
+    font-size: 22px;
+
+    color: #111827;
+}
+
+
+.info-card h3 {
+    margin: 0 0 7px;
+
+    font-size: 17px;
+
+    color: #172033;
+}
+
+
+.info-card p {
+    margin-top: 9px;
+
+    color: #64748b;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+}
+
+
+/* ============================================================
+   FEATURE LIST
+============================================================ */
+
+.feature-list {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+    margin-top: 22px;
+
+    padding-top: 20px;
+
+    border-top:
+        1px solid #e2e8f0;
+}
+
+
+.feature-list div {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    color: #475569;
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+
+.feature-list span {
+    width: 23px;
+    height: 23px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #dcfce7;
+
+    color: #16a34a;
+
+    font-size: 12px;
+
+    font-weight: 800;
+}
+
+
+/* ============================================================
+   SMALL INFO CARD
+============================================================ */
+
+.info-card:not(.main-info) {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 15px;
+}
+
+
+.small-info-icon {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 13px;
+
+    background: #eef2ff;
+
+    font-size: 22px;
+}
+
+
+/* ============================================================
+   FEEDBACK CARD
+============================================================ */
+
+.feedback-card {
+    background: white;
+
+    border:
+        1px solid #e2e8f0;
+
+    border-radius: 22px;
+
+    padding: 32px;
+
+    box-shadow:
+        0 12px 35px rgba(15, 23, 42, 0.07);
+}
+
+
+/* ============================================================
+   FEEDBACK HEADER
+============================================================ */
+
+.feedback-card-header {
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+
+    margin-bottom: 25px;
+
+    padding-bottom: 22px;
+
+    border-bottom:
+        1px solid #e2e8f0;
+}
+
+
+.feedback-icon {
+    width: 62px;
+    height: 62px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 17px;
+
+    background:
+        linear-gradient(135deg,
+            #dbeafe,
+            #ede9fe);
+
+    font-size: 29px;
+}
+
+
+.feedback-card-header h2 {
+    margin: 0;
+
+    font-size: 23px;
+
+    color: #111827;
+}
+
+
+.feedback-card-header p {
+    margin-top: 6px;
+
+    color: #64748b;
+
+    font-size: 14px;
+}
+
+
+/* ============================================================
+   FLASH MESSAGES
+============================================================ */
+
+.flash-message {
+    padding: 13px 16px;
+
+    margin-bottom: 18px;
+
+    border-radius: 11px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+
+.flash-message.success {
+    background: #dcfce7;
+
+    border:
+        1px solid #bbf7d0;
+
+    color: #15803d;
+}
+
+
+.flash-message.error {
+    background: #fee2e2;
+
+    border:
+        1px solid #fecaca;
+
+    color: #dc2626;
+}
+
+
+/* ============================================================
+   FORM
+============================================================ */
+
+.feedback-form {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 22px;
+}
+
+
+.form-group {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 9px;
+}
+
+
+.form-group label {
+    color: #334155;
+
+    font-size: 14px;
+
+    font-weight: 700;
+}
+
+
+/* ============================================================
+   SELECT
+============================================================ */
+
+.form-group select {
+    width: 100%;
+
+    height: 52px;
+
+    padding: 0 15px;
+
+    box-sizing: border-box;
+
+    border:
+        1px solid #dbe2ea;
+
+    border-radius: 12px;
+
+    background: #f8fafc;
+
+    color: #172033;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    outline: none;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+
+.form-group select:focus {
+    background: white;
+
+    border-color: #6366f1;
+
+    box-shadow:
+        0 0 0 4px rgba(99, 102, 241, 0.10);
+}
+
+
+/* ============================================================
+   TEXTAREA
+============================================================ */
+
+.form-group textarea {
+    width: 100%;
+
+    min-height: 170px;
+
+    padding: 15px;
+
+    box-sizing: border-box;
+
+    resize: vertical;
+
+    border:
+        1px solid #dbe2ea;
+
+    border-radius: 12px;
+
+    background: #f8fafc;
+
+    color: #172033;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    outline: none;
+
+    transition: 0.2s ease;
+}
+
+
+.form-group textarea:focus {
+    background: white;
+
+    border-color: #6366f1;
+
+    box-shadow:
+        0 0 0 4px rgba(99, 102, 241, 0.10);
+}
+
+
+.form-group textarea::placeholder {
+    color: #94a3b8;
+}
+
+
+/* ============================================================
+   RATING
+============================================================ */
+
+.rating-container {
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, 1fr);
+
+    gap: 10px;
+
+    margin-top: 3px;
+}
+
+
+.rating-option {
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    min-height: 90px;
+
+    padding: 10px;
+
+    border:
+        1px solid #e2e8f0;
+
+    border-radius: 13px;
+
+    background: #f8fafc;
+
+    cursor: pointer;
+
+    transition:
+        all 0.2s ease;
+}
+
+
+.rating-option:hover {
+    border-color: #a5b4fc;
+
+    background: #eef2ff;
+
+    transform:
+        translateY(-2px);
+}
+
+
+.rating-option input {
+    position: absolute;
+
+    opacity: 0;
+
+    pointer-events: none;
+}
+
+
+.rating-option span {
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: white;
+
+    border:
+        1px solid #dbe2ea;
+
+    color: #4f46e5;
+
+    font-size: 14px;
+
+    font-weight: 800;
+
+    transition: 0.2s ease;
+}
+
+
+.rating-option small {
+    color: #64748b;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    text-align: center;
+}
+
+
+.rating-option:has(input:checked) {
+    border-color: #6366f1;
+
+    background:
+        linear-gradient(135deg,
+            #eef2ff,
+            #f5f3ff);
+
+    box-shadow:
+        0 7px 18px rgba(99, 102, 241, 0.12);
+}
+
+
+.rating-option:has(input:checked) span {
+    color: white;
+
+    border-color: #6366f1;
+
+    background:
+        linear-gradient(135deg,
+            #4f46e5,
+            #7c3aed);
+
+    box-shadow:
+        0 5px 12px rgba(79, 70, 229, 0.25);
+}
+
+
+.rating-option:has(input:checked) small {
+    color: #4f46e5;
+}
+
+
+/* ============================================================
+   CHARACTER COUNT
+============================================================ */
+
+.character-count {
+    align-self: flex-end;
+
+    margin-top: -3px;
+
+    color: #94a3b8;
+
+    font-size: 11px;
+}
+
+
+/* ============================================================
+   SUBMIT BUTTON
+============================================================ */
+
+.submit-btn {
+    width: 100%;
+
+    min-height: 54px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    border: none;
+
+    border-radius: 13px;
+
+    background:
+        linear-gradient(90deg,
+            #4f46e5,
+            #7c3aed,
+            #9333ea);
+
+    color: white;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.3px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 22px rgba(99, 102, 241, 0.25);
+
+    transition:
+        all 0.25s ease;
+}
+
+
+.submit-btn:hover {
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 15px 28px rgba(99, 102, 241, 0.35);
+}
+
+
+.submit-btn:active {
+    transform:
+        translateY(0);
+}
+
+
+.submit-btn strong {
+    font-size: 19px;
+
+    margin-left: 3px;
+}
+
+
+/* ============================================================
+   BENEFITS SECTION
+============================================================ */
+
+.benefits-section {
+    margin-top: 35px;
+}
+
+
+.section-heading {
+    margin-bottom: 18px;
+}
+
+
+.section-heading span {
+    display: block;
+
+    color: #6366f1;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+}
+
+
+.section-heading h2 {
+    margin-top: 6px;
+
+    font-size: 22px;
+
+    color: #111827;
+}
+
+
+/* ============================================================
+   BENEFITS GRID
+============================================================ */
+
+.benefits-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 16px;
+}
+
+
+.benefit-card {
+    padding: 22px;
+
+    background: white;
+
+    border:
+        1px solid #e2e8f0;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 8px 25px rgba(15, 23, 42, 0.05);
+
+    transition:
+        all 0.25s ease;
+}
+
+
+.benefit-card:hover {
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 13px 30px rgba(15, 23, 42, 0.08);
+
+    border-color:
+        #c7d2fe;
+}
+
+
+.benefit-icon {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 14px;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(135deg,
+            #dbeafe,
+            #ede9fe);
+
+    font-size: 21px;
+}
+
+
+.benefit-card h3 {
+    margin: 0;
+
+    color: #172033;
+
+    font-size: 15px;
+}
+
+
+.benefit-card p {
+    margin-top: 7px;
+
+    color: #64748b;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+}
+
+
+/* ============================================================
+   FOOTER
+============================================================ */
+
+.footer {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    margin-top: 45px;
+
+    padding: 22px 0;
+
+    border-top:
+        1px solid #e2e8f0;
+
+    color: #64748b;
+
+    font-size: 11px;
+}
+
+
+.footer>div {
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+}
+
+
+.footer-icon {
+    color: #6366f1;
+
+    font-size: 18px;
+}
+
+
+.footer strong {
+    color: #334155;
+
+    font-size: 12px;
+}
+
+
+.footer p {
+    margin: 0;
+
+    text-align: center;
+}
+
+
+.footer>span {
+    color: #16a34a;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.7px;
+}
+
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media (max-width: 1200px) {
+
+    .main {
+        padding: 32px;
+    }
+
+
+    .feedback-layout {
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .feedback-info {
+        display: grid;
+
+        grid-template-columns:
+            repeat(3, 1fr);
+
+        align-items: stretch;
+    }
+
+
+    .main-info {
+        grid-row: span 1;
+    }
+
+
+    .benefits-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+}
+
+
+@media (max-width: 950px) {
+
+    .sidebar {
+        width: 230px;
+    }
+
+
+    .main {
+        margin-left: 230px;
+
+        width: calc(100% - 230px);
+
+        padding: 28px;
+    }
+
+
+    .feedback-info {
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .page-header {
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+
+    .header-badge {
+        align-self: flex-start;
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .sidebar {
+        position: relative;
+
+        width: 100%;
+
+        height: auto;
+
+        min-height: auto;
+    }
+
+
+    .layout {
+        flex-direction: column;
+    }
+
+
+    .main {
+        width: 100%;
+
+        margin-left: 0;
+
+        padding: 22px;
+    }
+
+
+    .sidebar-menu {
+        padding-bottom: 25px;
+    }
+
+
+    .page-header h1 {
+        font-size: 29px;
+    }
+
+
+    .feedback-card {
+        padding: 23px;
+    }
+
+
+    .rating-container {
+        grid-template-columns:
+            repeat(5, minmax(50px, 1fr));
+
+        gap: 5px;
+    }
+
+
+    .rating-option {
+        min-height: 78px;
+
+        padding: 7px;
+    }
+
+
+    .rating-option span {
+        width: 30px;
+        height: 30px;
+    }
+
+
+    .rating-option small {
+        font-size: 8px;
+    }
+
+
+    .benefits-grid {
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .footer {
+        flex-direction: column;
+
+        text-align: center;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .main {
+        padding: 17px;
+    }
+
+
+    .page-header {
+        margin-bottom: 22px;
+    }
+
+
+    .page-header h1 {
+        font-size: 26px;
+    }
+
+
+    .feedback-card {
+        padding: 18px;
+    }
+
+
+    .feedback-card-header {
+        align-items: flex-start;
+    }
+
+
+    .feedback-icon {
+        width: 52px;
+        height: 52px;
+
+        font-size: 24px;
+    }
+
+
+    .feedback-card-header h2 {
+        font-size: 19px;
+    }
+
+
+    .rating-container {
+        grid-template-columns:
+            repeat(3, 1fr);
+
+        gap: 8px;
+    }
+
+
+    .submit-btn {
+        min-height: 52px;
+    }
+
+}
+

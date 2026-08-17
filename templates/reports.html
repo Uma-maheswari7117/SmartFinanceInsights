@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Financial Reports | Smart Finance</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/reports.css') }}">
+
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+
+                <div class="brand-icon">
+                    💰
+                </div>
+
+                <div>
+                    <h2>Smart Finance</h2>
+                    <span>Financial Intelligence</span>
+                </div>
+
+            </div>
+
+
+            <nav class="sidebar-menu">
+
+                <div class="menu-title">
+                    MAIN
+                </div>
+
+                <a href="/dashboard">
+                    <span>🏠</span>
+                    Dashboard
+                </a>
+
+                <a href="/add_transaction">
+                    <span>💰</span>
+                    Transactions
+                </a>
+
+                <a href="/budget">
+                    <span>📊</span>
+                    Budget
+                </a>
+
+                <a href="/investment">
+                    <span>📈</span>
+                    Investments
+                </a>
+
+                <a href="/goals">
+                    <span>🎯</span>
+                    Goals
+                </a>
+
+
+                <div class="menu-title">
+                    ANALYTICS
+                </div>
+
+                <a href="/spending_analysis">
+                    <span>📊</span>
+                    Spending Analysis
+                </a>
+
+                <a href="/financial_health">
+                    <span>❤️</span>
+                    Financial Health
+                </a>
+
+                <a href="/expense_prediction">
+                    <span>🔮</span>
+                    Expense Prediction
+                </a>
+
+                <a href="/savings_planner">
+                    <span>💰</span>
+                    Savings Planner
+                </a>
+
+
+                <div class="menu-title">
+                    SMART TOOLS
+                </div>
+
+                <a href="/finance_chat">
+                    <span>🤖</span>
+                    AI Assistant
+                </a>
+                <a href="/admin/feedback">
+                    <span>💬</span>
+                    Feedback Management
+                </a>
+                <a href="/feedback">
+                    <span>💬</span>
+                    Feedback
+                </a>
+                <a href="/reports">
+                    <span>📑</span>
+                    Reports
+                </a>
+                
+                <a href="/notifications">
+                    <span>🔔</span>
+                    Notifications
+                </a>
+                
+                <a href="/profile" class="active">
+                    <span>👤</span>
+                    Profile
+                </a>
+        
+
+                <a href="/logout" class="logout-link">
+                    <span>🚪</span>
+                    Logout
+                </a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+        <main class="main">
+
+            <!-- HEADER -->
+
+            <header class="page-header">
+
+                <div>
+
+                    <span class="page-label">
+                        SMART FINANCE • REPORT CENTER
+                    </span>
+
+                    <h1>
+                        📑 Financial Reports
+                    </h1>
+
+                    <p>
+                        Generate complete financial reports in PDF and Excel format.
+                    </p>
+
+                </div>
+
+                <div class="header-status">
+                    <span class="status-dot"></span>
+                    Financial Data Ready
+                </div>
+
+            </header>
+
+
+            <!-- =====================================================
+             FLASH MESSAGES
+        ====================================================== -->
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% if messages %}
+
+            <div class="flash-container">
+
+                {% for category, message in messages %}
+
+                <div class="flash-message {{ category }}">
+                    {{ message }}
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% endif %}
+
+            {% endwith %}
+
+
+            <!-- =====================================================
+             SUMMARY
+        ====================================================== -->
+
+            <section class="summary-grid">
+
+                <div class="summary-card income-card">
+
+                    <div class="summary-icon">
+                        💰
+                    </div>
+
+                    <div>
+
+                        <span>TOTAL INCOME</span>
+
+                        <h2>
+                            ₹{{ "{:,.2f}".format(income|default(0)|float) }}
+                        </h2>
+
+                        <small>
+                            Recorded income
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="summary-card expense-card">
+
+                    <div class="summary-icon">
+                        💸
+                    </div>
+
+                    <div>
+
+                        <span>TOTAL EXPENSE</span>
+
+                        <h2>
+                            ₹{{ "{:,.2f}".format(expense|default(0)|float) }}
+                        </h2>
+
+                        <small>
+                            Recorded spending
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="summary-card balance-card">
+
+                    <div class="summary-icon">
+                        💎
+                    </div>
+
+                    <div>
+
+                        <span>CURRENT BALANCE</span>
+
+                        <h2>
+                            ₹{{ "{:,.2f}".format(balance|default(0)|float) }}
+                        </h2>
+
+                        <small>
+                            Income minus expenses
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="summary-card investment-card">
+
+                    <div class="summary-icon">
+                        📈
+                    </div>
+
+                    <div>
+
+                        <span>INVESTMENTS</span>
+
+                        <h2>
+                            ₹{{ "{:,.2f}".format(investment|default(0)|float) }}
+                        </h2>
+
+                        <small>
+                            Current portfolio value
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================================
+             REPORT INTRO
+        ====================================================== -->
+
+            <section class="section-heading">
+
+                <span>
+                    DOWNLOAD CENTER
+                </span>
+
+                <h2>
+                    Available Financial Reports
+                </h2>
+
+                <p>
+                    Download detailed reports containing the financial
+                    information available in your Smart Finance account.
+                </p>
+
+            </section>
+
+
+            <!-- =====================================================
+             12 REPORTS
+        ====================================================== -->
+
+            <section class="reports-grid">
+
+
+                <!-- 1 DASHBOARD -->
+
+                <div class="report-card">
+
+                    <div class="report-top">
+
+                        <div class="report-icon">
+                            🏠
+                        </div>
+
+                        <span>
+                            OVERVIEW
+                        </span>
+
+                    </div>
+
+                    <h2>
+                        Dashboard Report
+                    </h2>
+
+                    <p>
+                        Complete financial overview containing income,
+                        expenses, balance, investments, goals and savings.
+                    </p>
+
+                    <div class="report-tags">
+                        <span>Income</span>
+                        <span>Expenses</span>
+                        <span>Investments</span>
+                    </div>
+
+                    <div class="report-buttons">
+
+                        <a href="{{ url_for('export_pdf', report_type='dashboard') }}" class="pdf-btn">
+                            📄 PDF
+                        </a>
+
+                        <a href="{{ url_for('export_excel', report_type='dashboard') }}" class="excel-btn">
+                            📊 Excel
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- 2 EXPENSE -->
+
+                <div class="report-card">
+
+                    <div class="report-top">
+
+                        <div class="report-icon">
+                            💸
+                        </div>
+
+                        <span>
+                            SPENDING
+                        </span>
+
+                    </div>
+
+                    <h2>
+                        Expense Report
+                    </h2>
+
+                    <p>
+                        Complete expense information including categories,
+                        amounts, percentages and expense transactions.
+                    </p>
+
+                    <div class="report-tags">
+                        <span>Categories</span>
+                        <span>Amounts</span>
+                        <span>Analysis</span>
+                    </div>
+
+                    <div class="report-buttons">
+
+                        <a href="{{ url_for('export_pdf', report_type='expense') }}" class="pdf-btn">
+                            📄 PDF
+                        </a>
+
+                        <a href="{{ url_for('export_excel', report_type='expense') }}" class="excel-btn">
+                            📊 Excel
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- 3 BUDGET -->
+
+                <div class="report-card">
+
+                    <div class="report-top">
+
+                        <div class="report-icon">
+                            💳
+                        </div>
+
+                        <span>
+                            PLANNING
+                        </span>
+
+                    </div>
+
+                    <h2>
+                        Budget Report
+                    </h2>
+
+                    <p>
+                        Review budget allocation, spending, remaining
+                        amount and budget utilization.
+                    </p>
+
+                    <div class="report-tags">
+                        <span>Budget</span>
+                        <span>Spending</span>
+                        <span>Utilization</span>
+                    </div>
+
+                    <div class="report-buttons">
+
+                        <a href="{{ url_for('export_pdf', report_type='budget') }}" class="pdf-btn">
+                            📄 PDF
+                        </a>
+
+                        <a href="{{ url_for('export_excel', report_type='budget') }}" class="excel-btn">
+                            📊 Excel
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- 4 INVESTMENT -->
+
+                <div class="report-card">
+
+                    <div class="report-top">
+
+                        <div class="report-icon">
+                            📈
+                        </div>
+
+                        <span>
+                            WEALTH
+                        </span>
+
+                    </div>
+
+                    <h2>
+                        Investment Report
+                    </h2>
+
+                    <p>
+                        Track invested amount, current value,
+                        profit/loss and investment return.
+                    </p>
+
+                    <div class="report-tags">
+                        <span>Invested</span>
+                        <span>Value</span>
+                        <span>ROI</span>
+                    </div>
+
+                    <div class="report-buttons">
+
+                        <a href="{{ url_for('export_pdf', report_type='investment') }}" class="pdf-btn">
+                            📄 PDF
+                        </a>
+
+                        <a href="{{ url_for('export_excel', report_type='investment') }}" class="excel-btn">
+                            📊 Excel
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- 5 GOALS -->
+
+                <div class="report-card">
+
+                    <div class="report-top">
+
+                        <div class="report-icon">
+                            🎯
+                        </div>
+
+                        <span>
+                            GOALS
+                        </span>
+
+                    </div>
+
+                    <h2>
+                        Goal Progress Report
+                    </h2>
+
+                    <p>
+                        Track financial goals, target amounts,
+                        saved amounts, remaining amounts and progress.
+                    </p>
+
+                    <div class="report-tags">
+                        <span>Targets</span>
+                        <span>Savings</span>
+                        <span>Progress</span>
+                    </div>
+
+                    <div class="report-buttons">
+
+                        <a href="{{ url_for('export_pdf', report_type='goals') }}" class="pdf-btn">
+                            📄 PDF
+                        </a>
+
+                        <a href="{{ url_for('export_excel', report_type='goals') }}" class="excel-btn">
+                            📊 Excel
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- 6 FINANCIAL HEALTH -->
+
+                <div class="report-card">
+
+                    <div class="report-top">
+
+                        <div class="report-icon">
+                            ❤️
+                        </div>
+
+                        <span>
+                            AI ANALYSIS
+                        </span>
+
+                    </div>
+
+                    <h2>
+                        Financial Health Report
+                    </h2>
+
+                    <p>
+                        Financial health score, savings behavior,
+                        spending performance and investment information.
+                    </p>
+
+                    <div class="report-tags">
+                        <span>Health</span>
+                        <span>Savings</span>
+                        <span>Score</span>
+                    </div>
+
+                    <div class="report-buttons">
+
+                        <a href="{{ url_for('export_pdf', report_type='financial_health') }}" class="pdf-btn">
+                            📄 PDF
+                        </a>
+
+                        <a href="{{ url_for('export_excel', report_type='financial_health') }}" class="excel-btn">
+                            📊 Excel
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- 7 SPENDING ANALYSIS -->
+
+                <div class="report-card">
+
+                    <div class="report-top">
+
+                        <div class="report-icon">
+                            📊
+                        </div>
+
+                        <span>
+                            ANALYTICS
+                        </span>
+
+                    </div>
+
+                    <h2>
+                        Spending Analysis Report
+                    </h2>
+
+                    <p>
+                        Analyze spending categories, total spending,
+                        percentage distribution and highest spending areas.
+                    </p>
+
+                    <div class="report-tags">
+                        <span>Categories</span>
+                        <span>Distribution</span>
+                        <span>Analysis</span>
+                    </div>
+
+                    <div class="report-buttons">
+
+                        <a href="{{ url_for('export_pdf', report_type='spending_analysis') }}" class="pdf-btn">
+                            📄 PDF
+                        </a>
+
+                        <a href="{{ url_for('export_excel', report_type='spending_analysis') }}" class="excel-btn">
+                            📊 Excel
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- 8 EXPENSE PREDICTION -->
+
+                <div class="report-card">
+
+                    <div class="report-top">
+
+                        <div class="report-icon">
+                            🔮
+                        </div>
+
+                        <span>
+                            PREDICTION
+                        </span>
+
+                    </div>
+
+                    <h2>
+                        Expense Prediction Report
+                    </h2>
+
+                    <p>
+                        Compare current expenses with the calculated
+                        expense prediction based on available history.
+                    </p>
+
+                    <div class="report-tags">
+                        <span>Current</span>
+                        <span>Prediction</span>
+                        <span>Difference</span>
+                    </div>
+
+                    <div class="report-buttons">
+
+                        <a href="{{ url_for('export_pdf', report_type='expense_prediction') }}" class="pdf-btn">
+                            📄 PDF
+                        </a>
+
+                        <a href="{{ url_for('export_excel', report_type='expense_prediction') }}" class="excel-btn">
+                            📊 Excel
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- 9 SAVINGS PLANNER -->
+
+                <div class="report-card">
+
+                    <div class="report-top">
+
+                        <div class="report-icon">
+                            💰
+                        </div>
+
+                        <span>
+                            SAVINGS
+                        </span>
+
+                    </div>
+
+                    <h2>
+                        Savings Planner Report
+                    </h2>
+
+                    <p>
+                        Review current savings, savings rate and
+                        recommended monthly savings targets.
+                    </p>
+
+                    <div class="report-tags">
+                        <span>Savings</span>
+                        <span>Planning</span>
+                        <span>Targets</span>
+                    </div>
+
+                    <div class="report-buttons">
+
+                        <a href="{{ url_for('export_pdf', report_type='savings_planner') }}" class="pdf-btn">
+                            📄 PDF
+                        </a>
+
+                        <a href="{{ url_for('export_excel', report_type='savings_planner') }}" class="excel-btn">
+                            📊 Excel
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- 10 BILLS -->
+
+                <div class="report-card">
+
+                    <div class="report-top">
+
+                        <div class="report-icon">
+                            🧾
+                        </div>
+
+                        <span>
+                            PAYMENTS
+                        </span>
+
+                    </div>
+
+                    <h2>
+                        Bills & Subscriptions Report
+                    </h2>
+
+                    <p>
+                        Review bills, subscription payments,
+                        due payments and monthly bill amounts.
+                    </p>
+
+                    <div class="report-tags">
+                        <span>Bills</span>
+                        <span>Subscriptions</span>
+                        <span>Due</span>
+                    </div>
+
+                    <div class="report-buttons">
+
+                        <a href="{{ url_for('export_pdf', report_type='bills') }}" class="pdf-btn">
+                            📄 PDF
+                        </a>
+
+                        <a href="{{ url_for('export_excel', report_type='bills') }}" class="excel-btn">
+                            📊 Excel
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- 11 TRANSACTIONS -->
+
+                <div class="report-card">
+
+                    <div class="report-top">
+
+                        <div class="report-icon">
+                            💳
+                        </div>
+
+                        <span>
+                            RECORDS
+                        </span>
+
+                    </div>
+
+                    <h2>
+                        Transactions Report
+                    </h2>
+
+                    <p>
+                        Complete transaction history containing
+                        dates, titles, categories, amounts and types.
+                    </p>
+
+                    <div class="report-tags">
+                        <span>History</span>
+                        <span>Income</span>
+                        <span>Expense</span>
+                    </div>
+
+                    <div class="report-buttons">
+
+                        <a href="{{ url_for('export_pdf', report_type='transactions') }}" class="pdf-btn">
+                            📄 PDF
+                        </a>
+
+                        <a href="{{ url_for('export_excel', report_type='transactions') }}" class="excel-btn">
+                            📊 Excel
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- 12 NOTIFICATIONS -->
+
+                <div class="report-card">
+
+                    <div class="report-top">
+
+                        <div class="report-icon">
+                            🔔
+                        </div>
+
+                        <span>
+                            ALERTS
+                        </span>
+
+                    </div>
+
+                    <h2>
+                        Notifications Report
+                    </h2>
+
+                    <p>
+                        Review financial notifications, messages,
+                        dates and notification status.
+                    </p>
+
+                    <div class="report-tags">
+                        <span>Alerts</span>
+                        <span>Messages</span>
+                        <span>Status</span>
+                    </div>
+
+                    <div class="report-buttons">
+
+                        <a href="{{ url_for('export_pdf', report_type='notifications') }}" class="pdf-btn">
+                            📄 PDF
+                        </a>
+
+                        <a href="{{ url_for('export_excel', report_type='notifications') }}" class="excel-btn">
+                            📊 Excel
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================================
+             FINANCIAL HEALTH
+        ====================================================== -->
+
+            <section class="health-panel">
+
+                <div class="health-content">
+
+                    <div class="health-icon">
+                        ❤️
+                    </div>
+
+                    <div>
+
+                        <span>
+                            FINANCIAL HEALTH
+                        </span>
+
+                        <h2>
+                            {{ financial_status|default("Building") }}
+                        </h2>
+
+                        <p>
+                            {{ financial_status_message|default(
+                            "Continue tracking your finances to improve your financial health."
+                            ) }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="health-score">
+
+                    <strong>
+                        {{ "%.1f"|format(savings_rate|default(0)|float) }}%
+                    </strong>
+
+                    <span>
+                        Savings Rate
+                    </span>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================================
+             INFORMATION
+        ====================================================== -->
+
+            <section class="information-grid">
+
+                <div class="information-card">
+
+                    <div class="information-icon">
+                        📄
+                    </div>
+
+                    <h3>
+                        Professional PDF
+                    </h3>
+
+                    <p>
+                        Generate printable reports containing
+                        your financial summaries and detailed records.
+                    </p>
+
+                </div>
+
+
+                <div class="information-card">
+
+                    <div class="information-icon">
+                        📊
+                    </div>
+
+                    <h3>
+                        Excel Data
+                    </h3>
+
+                    <p>
+                        Export your financial information into Excel
+                        for filtering and further analysis.
+                    </p>
+
+                </div>
+
+
+                <div class="information-card">
+
+                    <div class="information-icon">
+                        🔐
+                    </div>
+
+                    <h3>
+                        Private Reports
+                    </h3>
+
+                    <p>
+                        Reports are generated only using the records
+                        associated with the logged-in account.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+
+            <footer class="reports-footer">
+
+                💰 Smart Finance Insights
+
+                <span>•</span>
+
+                Your money. Your goals. Your future.
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

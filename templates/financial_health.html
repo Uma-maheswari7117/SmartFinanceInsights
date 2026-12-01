@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Financial Health | Smart Finance</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/financial.css') }}">
+
+</head>
+
+
+<body>
+
+    <div class="layout">
+
+
+        <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+        <div class="sidebar">
+
+            <p class="menu-title">MAIN MENU</p>
+            
+            <a href="/dashboard">
+                <span class="menu-icon">🏠</span>
+                Dashboard
+            </a>
+            
+            <a href="/add_transaction">
+                <span class="menu-icon">💰</span>
+                Transactions
+            </a>
+            
+            <a href="/budget" class="active">
+                <span class="menu-icon">💳</span>
+                Budget
+            </a>
+            
+            <a href="/investment">
+                <span class="menu-icon">📈</span>
+                Investments
+            </a>
+            
+            <a href="/goals">
+                <span class="menu-icon">🎯</span>
+                Goals
+            </a>
+            
+            
+            <p class="menu-title">ANALYSIS</p>
+            
+            <a href="/spending_analysis">
+                <span class="menu-icon">📊</span>
+                Spending Analysis
+            </a>
+            
+            <a href="/financial_health">
+                <span class="menu-icon">❤️</span>
+                Financial Health
+            </a>
+            
+            <a href="/expense_prediction">
+                <span class="menu-icon">🔮</span>
+                Expense Prediction
+            </a>
+            
+            <a href="/savings_planner">
+                <span class="menu-icon">💎</span>
+                Savings Planner
+            </a>
+            
+            
+            <p class="menu-title">SERVICES</p>
+            
+            <a href="/finance_chat">
+                <span class="menu-icon">🤖</span>
+                AI Finance Assistant
+            </a>
+            
+            <a href="/notifications">
+                <span class="menu-icon">🔔</span>
+                Notifications
+            </a>
+            
+            <a href="/profile">
+                <span class="menu-icon">👤</span>
+                Profile
+            </a>
+            
+            <a href="/logout" class="logout-link">
+                <span class="menu-icon">🚪</span>
+                Logout
+            </a>
+
+        </div>
+
+
+
+        <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+        <div class="main">
+
+
+            <!-- =================================================
+             HEADER
+        ================================================== -->
+
+            <div class="financial-page-header">
+
+                <div>
+
+                    <div class="small-label">
+                        PERSONAL FINANCE
+                    </div>
+
+                    <h1>
+                        ❤️ Financial Health
+                    </h1>
+
+                    <p>
+                        Monitor your financial wellness, understand your
+                        habits and improve your financial future.
+                    </p>
+
+                </div>
+
+                <div class="health-status-pill">
+
+                    <span class="status-dot"></span>
+
+                    Financial Overview
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+             HEALTH SCORE HERO
+        ================================================== -->
+
+            <div class="health-hero">
+
+
+                <!-- SCORE -->
+
+                <div class="health-score-section">
+
+                    <div class="score-ring">
+
+                        <div class="score-inner">
+
+                            <strong>
+                                {{ score }}
+                            </strong>
+
+                            <span>
+                                / 100
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="score-details">
+
+                        <span class="score-caption">
+                            YOUR FINANCIAL HEALTH SCORE
+                        </span>
+
+
+                        {% if score >= 80 %}
+
+                        <h2 class="score-excellent">
+                            Excellent ⭐
+                        </h2>
+
+                        <p>
+                            Your finances are in excellent condition.
+                            Continue maintaining your current financial
+                            habits.
+                        </p>
+
+                        {% elif score >= 60 %}
+
+                        <h2 class="score-good">
+                            Good 👍
+                        </h2>
+
+                        <p>
+                            Your financial condition is stable.
+                            A few improvements can make it stronger.
+                        </p>
+
+                        {% elif score >= 40 %}
+
+                        <h2 class="score-fair">
+                            Fair ⚠️
+                        </h2>
+
+                        <p>
+                            Your financial habits need attention.
+                            Focus on savings and expense control.
+                        </p>
+
+                        {% else %}
+
+                        <h2 class="score-poor">
+                            Needs Improvement 🚨
+                        </h2>
+
+                        <p>
+                            Your current financial condition requires
+                            immediate attention and better planning.
+                        </p>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- GRADE -->
+
+                <div class="health-grade">
+
+                    <span>
+                        FINANCIAL GRADE
+                    </span>
+
+
+                    {% if score >= 90 %}
+
+                    <div class="grade-circle grade-a">
+                        A+
+                    </div>
+
+                    <strong>
+                        Outstanding
+                    </strong>
+
+                    {% elif score >= 80 %}
+
+                    <div class="grade-circle grade-a">
+                        A
+                    </div>
+
+                    <strong>
+                        Excellent
+                    </strong>
+
+                    {% elif score >= 70 %}
+
+                    <div class="grade-circle grade-b">
+                        B
+                    </div>
+
+                    <strong>
+                        Very Good
+                    </strong>
+
+                    {% elif score >= 60 %}
+
+                    <div class="grade-circle grade-b">
+                        B-
+                    </div>
+
+                    <strong>
+                        Good
+                    </strong>
+
+                    {% elif score >= 40 %}
+
+                    <div class="grade-circle grade-c">
+                        C
+                    </div>
+
+                    <strong>
+                        Fair
+                    </strong>
+
+                    {% else %}
+
+                    <div class="grade-circle grade-d">
+                        D
+                    </div>
+
+                    <strong>
+                        Needs Work
+                    </strong>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+             MAIN FINANCIAL CARDS
+        ================================================== -->
+
+            <div class="health-stat-grid">
+
+
+                <!-- INCOME -->
+
+                <div class="health-stat-card">
+
+                    <div class="health-stat-icon income-icon">
+                        💰
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Total Income
+                        </span>
+
+                        <h2>
+                            ₹{{ income }}
+                        </h2>
+
+                        <small>
+                            Money received
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- EXPENSE -->
+
+                <div class="health-stat-card">
+
+                    <div class="health-stat-icon expense-icon">
+                        💸
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Total Expense
+                        </span>
+
+                        <h2>
+                            ₹{{ expense }}
+                        </h2>
+
+                        <small>
+                            Money spent
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SAVINGS -->
+
+                <div class="health-stat-card">
+
+                    <div class="health-stat-icon savings-icon">
+                        🏦
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Total Savings
+                        </span>
+
+                        <h2>
+                            ₹{{ savings }}
+                        </h2>
+
+                        <small>
+                            Available savings
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- INVESTMENT -->
+
+                <div class="health-stat-card">
+
+                    <div class="health-stat-icon investment-icon">
+                        📈
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Investments
+                        </span>
+
+                        <h2>
+                            ₹{{ investment_value }}
+                        </h2>
+
+                        <small>
+                            Current investment value
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+             FINANCIAL OVERVIEW
+        ================================================== -->
+
+            <div class="health-content-grid">
+
+
+                <!-- CASH FLOW -->
+
+                <div class="health-card">
+
+                    <div class="health-card-header">
+
+                        <div>
+
+                            <h2>
+                                💰 Cash Flow Overview
+                            </h2>
+
+                            <p>
+                                Understand where your money is going.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="cash-flow">
+
+
+                        <div class="cash-flow-row">
+
+                            <div class="cash-flow-info">
+
+                                <span>
+                                    Income
+                                </span>
+
+                                <strong>
+                                    ₹{{ income }}
+                                </strong>
+
+                            </div>
+
+                            <div class="cash-progress">
+
+                                <div class="income-progress" style="width:100%;">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="cash-flow-row">
+
+                            <div class="cash-flow-info">
+
+                                <span>
+                                    Expenses
+                                </span>
+
+                                <strong>
+                                    ₹{{ expense }}
+                                </strong>
+
+                            </div>
+
+                            <div class="cash-progress">
+
+                                {% if income > 0 %}
+
+                                <div class="expense-progress"
+                                    style="width:{{ (expense / income * 100) if income else 0 }}%;">
+                                </div>
+
+                                {% else %}
+
+                                <div class="expense-progress" style="width:0%;">
+                                </div>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="cash-flow-row">
+
+                            <div class="cash-flow-info">
+
+                                <span>
+                                    Savings
+                                </span>
+
+                                <strong>
+                                    ₹{{ savings }}
+                                </strong>
+
+                            </div>
+
+                            <div class="cash-progress">
+
+                                {% if income > 0 %}
+
+                                <div class="savings-progress"
+                                    style="width:{{ (savings / income * 100) if income else 0 }}%;">
+                                </div>
+
+                                {% else %}
+
+                                <div class="savings-progress" style="width:0%;">
+                                </div>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- FINANCIAL RATIOS -->
+
+                <div class="health-card">
+
+                    <div class="health-card-header">
+
+                        <div>
+
+                            <h2>
+                                📊 Financial Ratios
+                            </h2>
+
+                            <p>
+                                Key indicators of your financial habits.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SAVINGS -->
+
+                    <div class="ratio-item">
+
+                        <div class="ratio-top">
+
+                            <span>
+                                💰 Savings Ratio
+                            </span>
+
+                            <strong>
+                                {{ savings_ratio|round(1) }}%
+                            </strong>
+
+                        </div>
+
+                        <div class="ratio-bar">
+
+                            <div class="ratio-green"
+                                style="width:{{ savings_ratio if savings_ratio < 100 else 100 }}%;">
+                            </div>
+
+                        </div>
+
+                        <small>
+                            Recommended: 20%+
+                        </small>
+
+                    </div>
+
+
+
+                    <!-- INVESTMENT -->
+
+                    <div class="ratio-item">
+
+                        <div class="ratio-top">
+
+                            <span>
+                                📈 Investment Ratio
+                            </span>
+
+                            <strong>
+                                {{ investment_ratio|round(1) }}%
+                            </strong>
+
+                        </div>
+
+                        <div class="ratio-bar">
+
+                            <div class="ratio-purple"
+                                style="width:{{ investment_ratio if investment_ratio < 100 else 100 }}%;">
+                            </div>
+
+                        </div>
+
+                        <small>
+                            Higher long-term investment is beneficial.
+                        </small>
+
+                    </div>
+
+
+
+                    <!-- DEBT -->
+
+                    <div class="ratio-status">
+
+                        <span>
+                            💳 Debt Status
+                        </span>
+
+                        {% if debt == 0 %}
+
+                        <strong class="status-good">
+                            ✅ No Debt
+                        </strong>
+
+                        {% else %}
+
+                        <strong class="status-danger">
+                            ₹{{ debt }}
+                        </strong>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+             HEALTH INDICATORS
+        ================================================== -->
+
+            <div class="health-card">
+
+                <div class="health-card-header">
+
+                    <div>
+
+                        <h2>
+                            🧠 Financial Health Indicators
+                        </h2>
+
+                        <p>
+                            Important areas affecting your financial score.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="indicator-grid">
+
+
+                    <!-- SAVINGS -->
+
+                    <div class="indicator-card">
+
+                        <div class="indicator-icon green">
+                            💰
+                        </div>
+
+                        <div class="indicator-content">
+
+                            <h3>
+                                Savings
+                            </h3>
+
+                            {% if savings_ratio >= 20 %}
+
+                            <span class="indicator-good">
+                                Excellent
+                            </span>
+
+                            <p>
+                                You are maintaining a healthy savings
+                                percentage.
+                            </p>
+
+                            {% elif savings_ratio >= 10 %}
+
+                            <span class="indicator-warning">
+                                Moderate
+                            </span>
+
+                            <p>
+                                Try increasing your monthly savings.
+                            </p>
+
+                            {% else %}
+
+                            <span class="indicator-danger">
+                                Low
+                            </span>
+
+                            <p>
+                                Your savings rate needs improvement.
+                            </p>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- INVESTMENT -->
+
+                    <div class="indicator-card">
+
+                        <div class="indicator-icon purple">
+                            📈
+                        </div>
+
+                        <div class="indicator-content">
+
+                            <h3>
+                                Investments
+                            </h3>
+
+                            {% if investment_ratio >= 15 %}
+
+                            <span class="indicator-good">
+                                Strong
+                            </span>
+
+                            <p>
+                                Good progress toward long-term wealth.
+                            </p>
+
+                            {% elif investment_ratio >= 5 %}
+
+                            <span class="indicator-warning">
+                                Moderate
+                            </span>
+
+                            <p>
+                                Consider investing more consistently.
+                            </p>
+
+                            {% else %}
+
+                            <span class="indicator-danger">
+                                Low
+                            </span>
+
+                            <p>
+                                Start building long-term investments.
+                            </p>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- DEBT -->
+
+                    <div class="indicator-card">
+
+                        <div class="indicator-icon red">
+                            💳
+                        </div>
+
+                        <div class="indicator-content">
+
+                            <h3>
+                                Debt
+                            </h3>
+
+                            {% if debt == 0 %}
+
+                            <span class="indicator-good">
+                                Excellent
+                            </span>
+
+                            <p>
+                                You currently have no recorded debt.
+                            </p>
+
+                            {% else %}
+
+                            <span class="indicator-danger">
+                                Attention Required
+                            </span>
+
+                            <p>
+                                Consider reducing outstanding debt.
+                            </p>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- GOALS -->
+
+                    <div class="indicator-card">
+
+                        <div class="indicator-icon blue">
+                            🎯
+                        </div>
+
+                        <div class="indicator-content">
+
+                            <h3>
+                                Financial Goals
+                            </h3>
+
+                            <span class="indicator-good">
+                                {{ completed_goals }} Completed
+                            </span>
+
+                            <p>
+                                Keep working toward your financial goals.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+             FINANCIAL STATUS
+        ================================================== -->
+
+            <div class="status-card">
+
+                <div class="status-card-icon">
+                    🏆
+                </div>
+
+                <div class="status-card-content">
+
+                    <span>
+                        CURRENT FINANCIAL STATUS
+                    </span>
+
+
+                    {% if status == "Excellent" %}
+
+                    <h2 class="status-excellent">
+                        🟢 Excellent
+                    </h2>
+
+                    <p>
+                        Your financial management is excellent.
+                        Continue saving, investing and maintaining
+                        disciplined spending habits.
+                    </p>
+
+                    {% elif status == "Good" %}
+
+                    <h2 class="status-good-text">
+                        🟡 Good
+                    </h2>
+
+                    <p>
+                        Your finances are stable. Increasing savings
+                        and investments can improve your score further.
+                    </p>
+
+                    {% elif status == "Fair" %}
+
+                    <h2 class="status-fair">
+                        🟠 Fair
+                    </h2>
+
+                    <p>
+                        Focus on controlling unnecessary expenses
+                        and increasing your savings rate.
+                    </p>
+
+                    {% else %}
+
+                    <h2 class="status-poor">
+                        🔴 Poor
+                    </h2>
+
+                    <p>
+                        Focus on reducing expenses, managing debt
+                        and building an emergency fund.
+                    </p>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+             GOALS + INVESTMENTS
+        ================================================== -->
+
+            <div class="health-content-grid">
+
+
+                <!-- GOALS -->
+
+                <div class="health-card">
+
+                    <div class="health-card-header">
+
+                        <div>
+
+                            <h2>
+                                🎯 Goal Progress
+                            </h2>
+
+                            <p>
+                                Your financial goal achievement.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="goal-summary">
+
+                        <div class="goal-big-number">
+                            {{ completed_goals }}
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Goals Completed
+                            </strong>
+
+                            <p>
+                                Continue contributing regularly toward
+                                your financial goals.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <a href="/goals" class="health-action-btn">
+                        View Financial Goals →
+                    </a>
+
+                </div>
+
+
+
+                <!-- INVESTMENTS -->
+
+                <div class="health-card">
+
+                    <div class="health-card-header">
+
+                        <div>
+
+                            <h2>
+                                📈 Investment Health
+                            </h2>
+
+                            <p>
+                                Track your wealth-building progress.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="investment-summary">
+
+                        <div>
+
+                            <span>
+                                Current Value
+                            </span>
+
+                            <strong>
+                                ₹{{ investment_value }}
+                            </strong>
+
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Investment Ratio
+                            </span>
+
+                            <strong>
+                                {{ investment_ratio|round(1) }}%
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <a href="/investment" class="health-action-btn">
+                        View Investments →
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+             AI RECOMMENDATIONS
+        ================================================== -->
+
+            <div class="ai-health-card">
+
+                <div class="ai-health-header">
+
+                    <div class="ai-icon">
+                        🤖
+                    </div>
+
+                    <div>
+
+                        <span>
+                            SMART FINANCE AI
+                        </span>
+
+                        <h2>
+                            Personalized Financial Recommendations
+                        </h2>
+
+                        <p>
+                            Suggestions based on your current financial
+                            health.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="recommendation-grid">
+
+
+                    {% if score >= 80 %}
+
+                    <div class="recommendation-card success">
+
+                        <div>
+                            ⭐
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Maintain Your Savings
+                            </h3>
+
+                            <p>
+                                Your financial health is strong.
+                                Continue saving consistently every month.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="recommendation-card success">
+
+                        <div>
+                            📈
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Grow Investments
+                            </h3>
+
+                            <p>
+                                Consider increasing long-term investments
+                                according to your financial goals.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    {% elif score >= 60 %}
+
+                    <div class="recommendation-card warning">
+
+                        <div>
+                            💰
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Increase Savings
+                            </h3>
+
+                            <p>
+                                Try to increase your savings percentage
+                                toward at least 20% of income.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="recommendation-card warning">
+
+                        <div>
+                            📊
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Review Expenses
+                            </h3>
+
+                            <p>
+                                Identify unnecessary expenses and redirect
+                                the money toward savings.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    {% else %}
+
+                    <div class="recommendation-card danger">
+
+                        <div>
+                            🚨
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Control Expenses
+                            </h3>
+
+                            <p>
+                                Create a monthly spending limit and avoid
+                                unnecessary purchases.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="recommendation-card danger">
+
+                        <div>
+                            🏦
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Build Emergency Savings
+                            </h3>
+
+                            <p>
+                                Start creating an emergency fund to improve
+                                your financial security.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+             FINANCIAL WELLNESS TIPS
+        ================================================== -->
+
+            <div class="health-card">
+
+                <div class="health-card-header">
+
+                    <div>
+
+                        <h2>
+                            💡 Financial Wellness Checklist
+                        </h2>
+
+                        <p>
+                            Follow these habits to improve your financial
+                            health.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="wellness-grid">
+
+                    <div class="wellness-item">
+                        <span>01</span>
+                        <strong>Save 20%+</strong>
+                        <p>Build a consistent monthly savings habit.</p>
+                    </div>
+
+                    <div class="wellness-item">
+                        <span>02</span>
+                        <strong>Track Expenses</strong>
+                        <p>Review your spending regularly.</p>
+                    </div>
+
+                    <div class="wellness-item">
+                        <span>03</span>
+                        <strong>Invest Regularly</strong>
+                        <p>Build long-term wealth through disciplined investing.</p>
+                    </div>
+
+                    <div class="wellness-item">
+                        <span>04</span>
+                        <strong>Emergency Fund</strong>
+                        <p>Maintain enough savings for unexpected situations.</p>
+                    </div>
+
+                    <div class="wellness-item">
+                        <span>05</span>
+                        <strong>Control Debt</strong>
+                        <p>Avoid unnecessary loans and reduce existing debt.</p>
+                    </div>
+
+                    <div class="wellness-item">
+                        <span>06</span>
+                        <strong>Review Goals</strong>
+                        <p>Check your financial goals every month.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+             FOOTER
+        ================================================== -->
+
+            <div class="financial-footer">
+
+                <p>
+                    💰 Smart Finance Insights
+                    &nbsp;•&nbsp;
+                    Make better financial decisions every day.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

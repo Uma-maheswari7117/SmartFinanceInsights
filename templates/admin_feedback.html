@@ -1,0 +1,616 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Feedback | Smart Finance</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_feedback.css') }}">
+
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+
+                <div class="brand-icon">
+                    💰
+                </div>
+
+                <div>
+                    <h2>SMART FINANCE</h2>
+                    <span>ADMIN PANEL</span>
+                </div>
+
+            </div>
+
+
+            <div class="sidebar-menu">
+
+                <div class="menu-title">
+                    MAIN
+                </div>
+
+                <a href="/dashboard">
+                    <span class="menu-icon">⌂</span>
+                    Dashboard
+                </a>
+
+                <a href="/add_transaction">
+                    <span class="menu-icon">₿</span>
+                    Transactions
+                </a>
+
+                <a href="/budget">
+                    <span class="menu-icon">▣</span>
+                    Budget
+                </a>
+
+                <a href="/investment">
+                    <span class="menu-icon">↗</span>
+                    Investments
+                </a>
+
+                <a href="/goals">
+                    <span class="menu-icon">◎</span>
+                    Goals
+                </a>
+
+
+                <div class="menu-title">
+                    INTELLIGENCE
+                </div>
+
+                <a href="/spending_analysis">
+                    <span class="menu-icon">◈</span>
+                    Spending Analysis
+                </a>
+
+                <a href="/financial_health">
+                    <span class="menu-icon">♥</span>
+                    Financial Health
+                </a>
+
+                <a href="/expense_prediction">
+                    <span class="menu-icon">◇</span>
+                    Expense Prediction
+                </a>
+
+                <a href="/savings_planner">
+                    <span class="menu-icon">◆</span>
+                    Savings Planner
+                </a>
+
+
+                <div class="menu-title">
+                    AI SYSTEM
+                </div>
+
+                <a href="/finance_chat">
+                    <span class="menu-icon">🤖</span>
+                    JARVIS Assistant
+                </a>
+
+                <a href="/feedback">
+                    <span class="menu-icon">💬</span>
+                    Feedback
+                </a>
+
+                <a href="/admin/feedback" class="active">
+                    <span class="menu-icon">📋</span>
+                    Feedback Management
+                </a>
+
+                <a href="/notifications">
+                    <span class="menu-icon">♢</span>
+                    Notifications
+                </a>
+
+                <a href="/profile">
+                    <span class="menu-icon">◉</span>
+                    Profile
+                </a>
+
+                <a href="/logout" class="logout-link">
+                    <span class="menu-icon">↪</span>
+                    Logout
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+        <main class="main">
+
+            <!-- PAGE HEADER -->
+
+            <header class="page-header">
+
+                <div>
+
+                    <span class="page-label">
+                        ADMINISTRATION
+                    </span>
+
+                    <h1>
+                        Feedback Management
+                    </h1>
+
+                    <p>
+                        Review feedback and ratings submitted by users.
+                    </p>
+
+                </div>
+
+
+                <div class="header-badge">
+
+                    <span>●</span>
+
+                    ADMIN CONTROL CENTER
+
+                </div>
+
+            </header>
+
+
+            <!-- =================================================
+             SUMMARY CARDS
+        ================================================== -->
+
+            <section class="summary-grid">
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+                        💬
+                    </div>
+
+                    <div>
+
+                        <span>
+                            TOTAL FEEDBACK
+                        </span>
+
+                        <strong>
+                            {{ feedbacks|length }}
+                        </strong>
+
+                        <small>
+                            Submitted responses
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <div class="summary-icon star">
+                        ⭐
+                    </div>
+
+                    <div>
+
+                        <span>
+                            AVERAGE RATING
+                        </span>
+
+                        {% if feedbacks %}
+
+                        {% set total_rating =
+                        feedbacks | sum(attribute='rating') %}
+
+                        {% set average_rating =
+                        total_rating / (feedbacks|length) %}
+
+                        <strong>
+                            {{ "%.1f"|format(average_rating) }}/5
+                        </strong>
+
+                        {% else %}
+
+                        <strong>
+                            0.0/5
+                        </strong>
+
+                        {% endif %}
+
+                        <small>
+                            Overall user rating
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <div class="summary-icon positive">
+                        👍
+                    </div>
+
+                    <div>
+
+                        <span>
+                            POSITIVE REVIEWS
+                        </span>
+
+                        {% set positive_count =
+                        feedbacks
+                        | selectattr('rating', 'ge', 4)
+                        | list
+                        | length %}
+
+                        <strong>
+                            {{ positive_count }}
+                        </strong>
+
+                        <small>
+                            Ratings of 4 or 5 stars
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <div class="summary-icon attention">
+                        📊
+                    </div>
+
+                    <div>
+
+                        {% if feedbacks %}
+
+                        {% set positive_percentage =
+                        (positive_count / (feedbacks|length)) * 100 %}
+
+                        {% else %}
+
+                        {% set positive_percentage = 0 %}
+
+                        {% endif %}
+
+                        <span>
+                            POSITIVE RATE
+                        </span>
+
+                        <strong>
+                            {{ "%.0f"|format(positive_percentage) }}%
+                        </strong>
+
+                        <small>
+                            User satisfaction
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+             FEEDBACK TABLE
+        ================================================== -->
+
+            <section class="feedback-table-card">
+
+                <div class="table-header">
+
+                    <div>
+
+                        <h2>
+                            User Feedback
+                        </h2>
+
+                        <p>
+                            All feedback submitted through the feedback page.
+                        </p>
+
+                    </div>
+
+
+                    <div class="feedback-count">
+
+                        {{ feedbacks|length }}
+                        {% if feedbacks|length == 1 %}
+                        Response
+                        {% else %}
+                        Responses
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                {% if feedbacks %}
+
+                <div class="table-container">
+
+                    <table class="feedback-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    #
+                                </th>
+
+                                <th>
+                                    USER
+                                </th>
+
+                                <th>
+                                    RATING
+                                </th>
+
+                                <th>
+                                    FEEDBACK
+                                </th>
+
+                                <th>
+                                    DATE
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {% for feedback in feedbacks %}
+
+                            <tr>
+
+                                <!-- ID -->
+
+                                <td>
+
+                                    <span class="feedback-id">
+                                        #{{ feedback.id }}
+                                    </span>
+
+                                </td>
+
+
+                                <!-- USER -->
+
+                                <td>
+
+                                    <div class="user-cell">
+
+                                        <div class="user-avatar">
+                                            👤
+                                        </div>
+
+                                        <div>
+
+                                            {% if feedback.user %}
+
+                                            <strong>
+                                                {{ feedback.user.name }}
+                                            </strong>
+
+                                            {% if feedback.user.email %}
+
+                                            <small>
+                                                {{ feedback.user.email }}
+                                            </small>
+
+                                            {% endif %}
+
+                                            {% else %}
+
+                                            <strong>
+                                                User #{{ feedback.user_id }}
+                                            </strong>
+
+                                            {% endif %}
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+
+                                <!-- RATING -->
+
+                                <td>
+
+                                    <div class="rating-cell">
+
+                                        <div class="stars">
+
+                                            {% for i in range(1, 6) %}
+
+                                            {% if i <= feedback.rating %} <span class="star-filled">
+                                                ★
+                                                </span>
+
+                                                {% else %}
+
+                                                <span class="star-empty">
+                                                    ★
+                                                </span>
+
+                                                {% endif %}
+
+                                                {% endfor %}
+
+                                        </div>
+
+
+                                        <span class="rating-number">
+
+                                            {{ feedback.rating }}/5
+
+                                        </span>
+
+                                    </div>
+
+
+                                    {% if feedback.rating == 5 %}
+
+                                    <span class="rating-badge excellent">
+                                        Excellent
+                                    </span>
+
+                                    {% elif feedback.rating == 4 %}
+
+                                    <span class="rating-badge good">
+                                        Good
+                                    </span>
+
+                                    {% elif feedback.rating == 3 %}
+
+                                    <span class="rating-badge average">
+                                        Average
+                                    </span>
+
+                                    {% else %}
+
+                                    <span class="rating-badge poor">
+                                        Needs Improvement
+                                    </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <!-- MESSAGE -->
+
+                                <td>
+
+                                    <div class="feedback-message">
+
+                                        {{ feedback.message }}
+
+                                    </div>
+
+                                </td>
+
+
+                                <!-- DATE -->
+
+                                <td>
+
+                                    <div class="date-cell">
+
+                                        <strong>
+                                            {{ feedback.created_at.strftime('%d %b %Y') }}
+                                        </strong>
+
+                                        <small>
+                                            {{ feedback.created_at.strftime('%I:%M %p') }}
+                                        </small>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                {% else %}
+
+                <!-- EMPTY STATE -->
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+                        💬
+                    </div>
+
+                    <h3>
+                        No Feedback Yet
+                    </h3>
+
+                    <p>
+                        Users have not submitted any feedback yet.
+                        Once they submit feedback, it will appear here.
+                    </p>
+
+                    <a href="/feedback" class="empty-button">
+                        Open Feedback Page
+                    </a>
+
+                </div>
+
+                {% endif %}
+
+            </section>
+
+
+            <!-- =================================================
+             FOOTER
+        ================================================== -->
+
+            <footer class="footer">
+
+                <div>
+
+                    <span class="footer-icon">
+                        ◉
+                    </span>
+
+                    <strong>
+                        SMART FINANCE
+                    </strong>
+
+                </div>
+
+                <p>
+                    © 2026 Smart Finance Insights |
+                    Developed by Tanguturi Uma Maheswari
+                </p>
+
+                <span>
+                    ADMIN SYSTEM: ACTIVE
+                </span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>
+```

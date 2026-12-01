@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Financial Goal | Smart Finance Insights</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/goals.css') }}">
+
+</head>
+
+
+<body>
+
+
+    <div class="layout">
+
+
+        <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+        <aside class="sidebar">
+
+
+            <div class="sidebar-brand">
+
+                <div class="brand-icon">
+                    💰
+                </div>
+
+                <div>
+                    <h2>Smart Finance</h2>
+                    <span>Insights</span>
+                </div>
+
+            </div>
+
+
+            <div class="sidebar-menu">
+
+
+                <p class="menu-title">
+                    MAIN MENU
+                </p>
+
+
+                <a href="/dashboard">
+                    <span class="menu-icon">🏠</span>
+                    Dashboard
+                </a>
+
+
+                <a href="/add_transaction">
+                    <span class="menu-icon">💳</span>
+                    Transactions
+                </a>
+
+
+                <a href="/budget">
+                    <span class="menu-icon">📊</span>
+                    Budget
+                </a>
+
+
+                <a href="/investment">
+                    <span class="menu-icon">📈</span>
+                    Investments
+                </a>
+
+
+                <a href="/goals" class="active">
+                    <span class="menu-icon">🎯</span>
+                    Goals
+                </a>
+
+
+                <p class="menu-title">
+                    ANALYSIS
+                </p>
+
+
+                <a href="/spending_analysis">
+                    <span class="menu-icon">📊</span>
+                    Spending Analysis
+                </a>
+
+
+                <a href="/financial_health">
+                    <span class="menu-icon">❤️</span>
+                    Financial Health
+                </a>
+
+
+                <a href="/expense_prediction">
+                    <span class="menu-icon">🔮</span>
+                    Expense Prediction
+                </a>
+
+
+                <a href="/savings_planner">
+                    <span class="menu-icon">💎</span>
+                    Savings Planner
+                </a>
+
+
+                <p class="menu-title">
+                    SERVICES
+                </p>
+
+
+                <a href="/finance_chat">
+                    <span class="menu-icon">🤖</span>
+                    AI Finance Assistant
+                </a>
+
+
+                <a href="/notifications">
+                    <span class="menu-icon">🔔</span>
+                    Notifications
+                </a>
+
+
+                <a href="/profile">
+                    <span class="menu-icon">👤</span>
+                    Profile
+                </a>
+
+
+                <a href="/logout" class="logout-link">
+                    <span class="menu-icon">🚪</span>
+                    Logout
+                </a>
+
+
+            </div>
+
+        </aside>
+
+
+
+        <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+        <main class="main">
+
+
+            <!-- PAGE HEADER -->
+
+            <div class="page-header">
+
+                <div>
+
+                    <span class="eyebrow">
+                        FINANCIAL PLANNING
+                    </span>
+
+                    <h1>
+                        ✏️ Edit Financial Goal
+                    </h1>
+
+                    <p>
+                        Update your goal details and track your progress.
+                    </p>
+
+                </div>
+
+
+                <div class="header-actions">
+
+                    <a href="{{ url_for('goals') }}" class="dashboard-btn">
+
+                        🎯 Back to Goals
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================================
+             EDIT FORM CARD
+        ====================================================== -->
+
+            <div class="edit-goal-container">
+
+
+                <div class="edit-goal-card">
+
+
+                    <!-- ICON -->
+
+                    <div class="edit-goal-icon">
+                        🎯
+                    </div>
+
+
+                    <div class="edit-goal-heading">
+
+                        <span class="section-label">
+                            GOAL MANAGEMENT
+                        </span>
+
+                        <h2>
+                            Update Your Goal
+                        </h2>
+
+                        <p>
+                            Modify the information below and save your changes.
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- =================================================
+                     FORM
+                ================================================== -->
+
+                    <form method="POST" action="{{ url_for('edit_goal', id=goal.id) }}" class="goal-edit-form">
+
+
+                        <!-- GOAL NAME -->
+
+                        <div class="form-group">
+
+                            <label for="name">
+                                🎯 Goal Name
+                            </label>
+
+                            <input type="text" id="name" name="name" value="{{ goal.name }}"
+                                placeholder="Example: Buy a Car" required>
+
+                        </div>
+
+
+
+                        <!-- TARGET AMOUNT -->
+
+                        <div class="form-group">
+
+                            <label for="target_amount">
+                                💰 Target Amount
+                            </label>
+
+                            <div class="currency-input">
+
+                                <span>₹</span>
+
+                                <input type="number" id="target_amount" name="target_amount"
+                                    value="{{ goal.target_amount }}" min="1" step="0.01" required>
+
+                            </div>
+
+                            <small>
+                                Enter the total amount you want to save.
+                            </small>
+
+                        </div>
+
+
+
+                        <!-- SAVED AMOUNT -->
+
+                        <div class="form-group">
+
+                            <label for="saved_amount">
+                                💵 Saved Amount
+                            </label>
+
+                            <div class="currency-input">
+
+                                <span>₹</span>
+
+                                <input type="number" id="saved_amount" name="saved_amount"
+                                    value="{{ goal.saved_amount }}" min="0" step="0.01" required>
+
+                            </div>
+
+                            <small>
+                                Enter the amount you have already saved.
+                            </small>
+
+                        </div>
+
+
+
+                        <!-- =================================================
+                         CURRENT PROGRESS
+                    ================================================== -->
+
+                        {% set percentage =
+                        ((goal.saved_amount / goal.target_amount) * 100)
+                        if goal.target_amount else 0
+                        %}
+
+                        {% set display_percentage =
+                        [percentage, 100]|min
+                        %}
+
+
+                        <div class="current-progress">
+
+
+                            <div class="progress-header">
+
+                                <div>
+
+                                    <span>
+                                        CURRENT PROGRESS
+                                    </span>
+
+                                    <h3>
+                                        {{ display_percentage|round(0) }}%
+                                    </h3>
+
+                                </div>
+
+
+                                <div class="progress-status">
+
+                                    {% if percentage >= 100 %}
+
+                                    <span class="completed">
+                                        ✅ Completed
+                                    </span>
+
+                                    {% elif percentage >= 75 %}
+
+                                    <span class="almost">
+                                        🔥 Almost There
+                                    </span>
+
+                                    {% elif percentage >= 40 %}
+
+                                    <span class="progressing">
+                                        🚀 In Progress
+                                    </span>
+
+                                    {% else %}
+
+                                    <span class="started">
+                                        🌱 Started
+                                    </span>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="progress">
+
+                                <div class="progress-bar" style="width: {{ display_percentage }}%;">
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="progress-bottom">
+
+                                <span>
+                                    Saved:
+                                    <strong>
+                                        ₹{{ "{:,.2f}".format(goal.saved_amount|float) }}
+                                    </strong>
+                                </span>
+
+                                <span>
+                                    Target:
+                                    <strong>
+                                        ₹{{ "{:,.2f}".format(goal.target_amount|float) }}
+                                    </strong>
+                                </span>
+
+                            </div>
+
+
+                        </div>
+
+
+
+                        <!-- =================================================
+                         REMAINING AMOUNT
+                    ================================================== -->
+
+                        {% set remaining =
+                        goal.target_amount - goal.saved_amount
+                        %}
+
+
+                        <div class="remaining-box">
+
+                            <div class="remaining-icon">
+                                💎
+                            </div>
+
+
+                            <div>
+
+                                <span>
+                                    REMAINING AMOUNT
+                                </span>
+
+                                {% if remaining > 0 %}
+
+                                <h3>
+                                    ₹{{ "{:,.2f}".format(remaining|float) }}
+                                </h3>
+
+                                <p>
+                                    Keep saving to reach your goal.
+                                </p>
+
+                                {% else %}
+
+                                <h3 class="completed-text">
+                                    Goal Completed 🎉
+                                </h3>
+
+                                <p>
+                                    You have reached your target!
+                                </p>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- =================================================
+                         BUTTONS
+                    ================================================== -->
+
+                        <div class="edit-actions">
+
+
+                            <button type="submit" class="save-goal-btn">
+
+                                💾 Save Changes
+
+                            </button>
+
+
+                            <a href="{{ url_for('goals') }}" class="cancel-goal-btn">
+
+                                ✖ Cancel
+
+                            </a>
+
+
+                        </div>
+
+
+                    </form>
+
+
+                </div>
+
+
+
+                <!-- =====================================================
+                 INFORMATION CARD
+            ====================================================== -->
+
+                <div class="goal-help-card">
+
+
+                    <div class="help-icon">
+                        💡
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Goal Planning Tip
+                        </h3>
+
+                        <p>
+                            Keep your saved amount updated regularly.
+                            Once your saved amount reaches your target,
+                            the goal will automatically be marked as
+                            <strong>Completed</strong>.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </main>
+
+    </div>
+
+
+</body>
+
+</html>

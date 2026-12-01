@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Investments | Smart Finance Insights</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/investment.css') }}">
+
+</head>
+
+
+<body>
+
+
+    <div class="layout">
+
+
+        <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+        <aside class="sidebar">
+
+
+            <div class="sidebar-brand">
+
+                <div class="brand-icon">
+                    💰
+                </div>
+
+                <div>
+
+                    <h2>
+                        Smart Finance
+                    </h2>
+
+                    <span>
+                        Insights
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="sidebar-menu">
+
+
+                <p class="menu-title">
+                    MAIN MENU
+                </p>
+
+
+                <a href="/dashboard">
+
+                    <span class="menu-icon">
+                        🏠
+                    </span>
+
+                    Dashboard
+
+                </a>
+
+
+                <a href="/add_transaction">
+
+                    <span class="menu-icon">
+                        💳
+                    </span>
+
+                    Transactions
+
+                </a>
+
+
+                <a href="/budget">
+
+                    <span class="menu-icon">
+                        📊
+                    </span>
+
+                    Budget
+
+                </a>
+
+
+                <a href="/investment" class="active">
+
+                    <span class="menu-icon">
+                        📈
+                    </span>
+
+                    Investments
+
+                </a>
+
+
+                <a href="/goals">
+
+                    <span class="menu-icon">
+                        🎯
+                    </span>
+
+                    Goals
+
+                </a>
+
+
+                <p class="menu-title">
+                    ANALYSIS
+                </p>
+
+
+                <a href="/spending_analysis">
+
+                    <span class="menu-icon">
+                        📊
+                    </span>
+
+                    Spending Analysis
+
+                </a>
+
+
+                <a href="/financial_health">
+
+                    <span class="menu-icon">
+                        ❤️
+                    </span>
+
+                    Financial Health
+
+                </a>
+
+
+                <a href="/expense_prediction">
+
+                    <span class="menu-icon">
+                        🔮
+                    </span>
+
+                    Expense Prediction
+
+                </a>
+
+
+                <a href="/savings_planner">
+
+                    <span class="menu-icon">
+                        💎
+                    </span>
+
+                    Savings Planner
+
+                </a>
+
+
+                <p class="menu-title">
+                    SERVICES
+                </p>
+
+
+                <a href="/finance_chat">
+
+                    <span class="menu-icon">
+                        🤖
+                    </span>
+
+                    AI Finance Assistant
+
+                </a>
+
+
+                <a href="/notifications">
+
+                    <span class="menu-icon">
+                        🔔
+                    </span>
+
+                    Notifications
+
+                </a>
+
+
+                <a href="/profile">
+
+                    <span class="menu-icon">
+                        👤
+                    </span>
+
+                    Profile
+
+                </a>
+
+
+                <a href="/logout" class="logout-link">
+
+                    <span class="menu-icon">
+                        🚪
+                    </span>
+
+                    Logout
+
+                </a>
+
+
+            </div>
+
+        </aside>
+
+
+
+        <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+        <main class="main">
+
+
+            <!-- =================================================
+             PAGE HEADER
+        ================================================== -->
+
+            <div class="page-header">
+
+
+                <div>
+
+                    <span class="eyebrow">
+                        WEALTH MANAGEMENT
+                    </span>
+
+                    <h1>
+                        📈 Investment Portfolio
+                    </h1>
+
+                    <p>
+                        Track your investments, analyze performance
+                        and grow your wealth intelligently.
+                    </p>
+
+                </div>
+
+
+                <div class="header-actions">
+
+                    <a href="/dashboard" class="dashboard-btn">
+
+                        🏠 Dashboard
+
+                    </a>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+             PORTFOLIO HERO
+        ================================================== -->
+
+            <div class="portfolio-hero">
+
+
+                <div class="hero-content">
+
+                    <div class="hero-icon">
+                        🚀
+                    </div>
+
+                    <div>
+
+                        <span>
+                            CURRENT PORTFOLIO VALUE
+                        </span>
+
+                        <h2>
+                            ₹{{ "{:,.2f}".format(total_value) }}
+                        </h2>
+
+                        <p>
+
+                            {% if profit >= 0 %}
+
+                            <strong class="hero-profit">
+                                ▲ +₹{{ "{:,.2f}".format(profit) }}
+                            </strong>
+
+                            <span>
+                                portfolio profit
+                            </span>
+
+                            {% else %}
+
+                            <strong class="hero-loss">
+                                ▼ ₹{{ "{:,.2f}".format(profit) }}
+                            </strong>
+
+                            <span>
+                                portfolio loss
+                            </span>
+
+                            {% endif %}
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="hero-stat">
+
+                    <span>
+                        OVERALL RETURN
+                    </span>
+
+                    <strong>
+                        {{ roi|round(2) }}%
+                    </strong>
+
+                    <small>
+                        Since investment
+                    </small>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+             SUMMARY CARDS
+        ================================================== -->
+
+            <div class="summary-grid">
+
+
+                <div class="summary-card">
+
+                    <div class="summary-icon blue">
+                        💰
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Total Invested
+                        </span>
+
+                        <h2>
+                            ₹{{ "{:,.2f}".format(total_invested) }}
+                        </h2>
+
+                        <small>
+                            Capital invested
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="summary-card">
+
+                    <div class="summary-icon purple">
+                        📊
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Current Value
+                        </span>
+
+                        <h2>
+                            ₹{{ "{:,.2f}".format(total_value) }}
+                        </h2>
+
+                        <small>
+                            Current market value
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="summary-card">
+
+                    <div class="summary-icon green">
+                        🚀
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Total Profit
+                        </span>
+
+                        <h2 class="{% if profit >= 0 %}profit-text{% else %}loss-text{% endif %}">
+
+                            {% if profit >= 0 %}
+                            +₹{{ "{:,.2f}".format(profit) }}
+                            {% else %}
+                            ₹{{ "{:,.2f}".format(profit) }}
+                            {% endif %}
+
+                        </h2>
+
+                        <small>
+                            Net gain/loss
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="summary-card">
+
+                    <div class="summary-icon orange">
+                        ⭐
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Portfolio ROI
+                        </span>
+
+                        <h2>
+                            {{ roi|round(2) }}%
+                        </h2>
+
+                        <small>
+                            Overall return
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+             ADD INVESTMENT
+        ================================================== -->
+
+            <div class="section-card add-investment-card">
+
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="section-label">
+                            PORTFOLIO MANAGEMENT
+                        </span>
+
+                        <h2>
+                            ➕ Add New Investment
+                        </h2>
+
+                        <p>
+                            Add an investment to start tracking its performance.
+                        </p>
+
+                    </div>
+
+                    <div class="section-heading-icon">
+                        💹
+                    </div>
+
+                </div>
+
+
+                <form method="POST" class="investment-form">
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Investment Name
+                        </label>
+
+                        <input type="text" name="name" placeholder="Example: SBI Mutual Fund" required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Category
+                        </label>
+
+                        <select name="category">
+
+                            <option value="Stock">
+                                📈 Stock
+                            </option>
+
+                            <option value="Mutual Fund">
+                                💼 Mutual Fund
+                            </option>
+
+                            <option value="Gold">
+                                🪙 Gold
+                            </option>
+
+                            <option value="Crypto">
+                                ₿ Crypto
+                            </option>
+
+                            <option value="Fixed Deposit">
+                                🏦 Fixed Deposit
+                            </option>
+
+                            <option value="Real Estate">
+                                🏠 Real Estate
+                            </option>
+
+                            <option value="PPF">
+                                🛡️ PPF
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Invested Amount
+                        </label>
+
+                        <div class="currency-input">
+
+                            <span>
+                                ₹
+                            </span>
+
+                            <input type="number" name="invested_amount" min="1" step="0.01" placeholder="50000"
+                                required>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Current Value
+                        </label>
+
+                        <div class="currency-input">
+
+                            <span>
+                                ₹
+                            </span>
+
+                            <input type="number" name="current_value" min="0" step="0.01" placeholder="55000" required>
+
+                        </div>
+
+                    </div>
+
+
+                    <button type="submit" class="add-btn">
+
+                        ➕ Add Investment
+
+                    </button>
+
+
+                </form>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+             PERFORMANCE INSIGHTS
+        ================================================== -->
+
+            <div class="insight-grid">
+
+
+                <!-- BEST -->
+
+                <div class="performance-card best">
+
+                    <div class="performance-icon">
+                        🏆
+                    </div>
+
+                    <div>
+
+                        <span>
+                            BEST PERFORMER
+                        </span>
+
+                        {% if investments %}
+
+                        {% set best = investments[0] %}
+
+                        {% set best_profit =
+                        best.current_value - best.invested_amount
+                        %}
+
+                        {% set best_roi =
+                        ((best_profit / best.invested_amount) * 100)
+                        if best.invested_amount else 0
+                        %}
+
+                        {% for item in investments %}
+
+                        {% set item_profit =
+                        item.current_value - item.invested_amount
+                        %}
+
+                        {% set item_roi =
+                        ((item_profit / item.invested_amount) * 100)
+                        if item.invested_amount else 0
+                        %}
+
+                        {% if item_roi > best_roi %}
+
+                        {% set best = item %}
+
+                        {% set best_roi = item_roi %}
+
+                        {% endif %}
+
+                        {% endfor %}
+
+                        <h3>
+                            {{ best.name }}
+                        </h3>
+
+                        <strong class="profit-text">
+                            +{{ best_roi|round(2) }}%
+                        </strong>
+
+                        {% else %}
+
+                        <h3>
+                            No investments
+                        </h3>
+
+                        <strong>
+                            0%
+                        </strong>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- INVESTMENTS -->
+
+                <div class="performance-card total">
+
+                    <div class="performance-icon">
+                        📦
+                    </div>
+
+                    <div>
+
+                        <span>
+                            TOTAL ASSETS
+                        </span>
+
+                        <h3>
+                            {{ investments|length }}
+                        </h3>
+
+                        <strong>
+                            Investments
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- DIVERSIFICATION -->
+
+                <div class="performance-card diversify">
+
+                    <div class="performance-icon">
+                        🧩
+                    </div>
+
+                    <div>
+
+                        <span>
+                            DIVERSIFICATION
+                        </span>
+
+                        {% set unique_categories =
+                        investments|map(attribute='category')|list|unique|list
+                        %}
+
+                        {% set category_count =
+                        unique_categories|length
+                        %}
+
+                        {% if category_count >= 5 %}
+
+                        <h3>
+                            Excellent
+                        </h3>
+
+                        <strong>
+                            🌟 Well Diversified
+                        </strong>
+
+                        {% elif category_count >= 3 %}
+
+                        <h3>
+                            Good
+                        </h3>
+
+                        <strong>
+                            👍 Diversified
+                        </strong>
+
+                        {% elif category_count >= 2 %}
+
+                        <h3>
+                            Moderate
+                        </h3>
+
+                        <strong>
+                            ⚠️ Consider Diversifying
+                        </strong>
+
+                        {% else %}
+
+                        <h3>
+                            Low
+                        </h3>
+
+                        <strong>
+                            ⚠️ High Concentration
+                        </strong>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+             CHART + ALLOCATION
+        ================================================== -->
+
+            <div class="analytics-grid">
+
+
+                <!-- CHART -->
+
+                <div class="section-card chart-card">
+
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <span class="section-label">
+                                PORTFOLIO ANALYTICS
+                            </span>
+
+                            <h2>
+                                📊 Asset Allocation
+                            </h2>
+
+                            <p>
+                                See how your money is distributed across investments.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="chart-container">
+
+                        <canvas id="assetChart"></canvas>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- ALLOCATION -->
+
+                <div class="section-card allocation-card">
+
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <span class="section-label">
+                                BREAKDOWN
+                            </span>
+
+                            <h2>
+                                🧩 Portfolio Distribution
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="allocation-list">
+
+
+                        {% set colors = [
+
+                        '#6366f1',
+                        '#22c55e',
+                        '#f59e0b',
+                        '#ef4444',
+                        '#8b5cf6',
+                        '#06b6d4',
+                        '#ec4899',
+                        '#14b8a6'
+
+                        ] %}
+
+
+                        {% for i in range(asset_labels|length) %}
+
+
+                        <div class="allocation-item">
+
+
+                            <div class="allocation-name">
+
+                                <span class="allocation-dot" style="background:{{ colors[i % colors|length] }}">
+                                </span>
+
+                                <span>
+                                    {{ asset_labels[i] }}
+                                </span>
+
+                            </div>
+
+
+                            <strong>
+                                ₹{{ "{:,.2f}".format(asset_values[i]) }}
+                            </strong>
+
+
+                        </div>
+
+
+                        {% endfor %}
+
+
+                        {% if not asset_labels %}
+
+                        <div class="empty-small">
+
+                            📊
+
+                            <p>
+                                Add investments to see your portfolio distribution.
+                            </p>
+
+                        </div>
+
+                        {% endif %}
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+             INVESTMENT HISTORY
+        ================================================== -->
+
+            <div class="section-card history-card">
+
+
+                <div class="section-heading history-heading">
+
+
+                    <div>
+
+                        <span class="section-label">
+                            INVESTMENT ACTIVITY
+                        </span>
+
+                        <h2>
+                            📋 Investment History
+                        </h2>
+
+                        <p>
+                            Track the performance of all your investments.
+                        </p>
+
+                    </div>
+
+
+                    <div class="history-count">
+
+                        {{ investments|length }}
+
+                        <span>
+                            Investments
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+                {% if investments %}
+
+
+                <div class="table-wrapper">
+
+
+                    <table class="investment-table">
+
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Investment
+                                </th>
+
+                                <th>
+                                    Category
+                                </th>
+
+                                <th>
+                                    Invested
+                                </th>
+
+                                <th>
+                                    Current Value
+                                </th>
+
+                                <th>
+                                    Profit / Loss
+                                </th>
+
+                                <th>
+                                    ROI
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                                <th>
+                                    Action
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+
+                            {% for i in investments %}
+
+
+                            {% set item_profit =
+                            i.current_value - i.invested_amount
+                            %}
+
+
+                            {% set item_roi =
+                            ((item_profit / i.invested_amount) * 100)
+                            if i.invested_amount else 0
+                            %}
+
+
+                            <tr>
+
+
+                                <td>
+
+                                    <div class="investment-name">
+
+                                        <div class="investment-avatar">
+                                            📈
+                                        </div>
+
+                                        <div>
+
+                                            <strong>
+                                                {{ i.name }}
+                                            </strong>
+
+                                            <small>
+                                                Investment
+                                            </small>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+
+                                <td>
+
+                                    <span class="category-pill">
+
+                                        {{ i.category }}
+
+                                    </span>
+
+                                </td>
+
+
+                                <td>
+
+                                    <strong>
+                                        ₹{{ "{:,.2f}".format(i.invested_amount) }}
+                                    </strong>
+
+                                </td>
+
+
+                                <td>
+
+                                    <strong>
+                                        ₹{{ "{:,.2f}".format(i.current_value) }}
+                                    </strong>
+
+                                </td>
+
+
+                                <td>
+
+
+                                    {% if item_profit >= 0 %}
+
+                                    <span class="profit-pill">
+
+                                        ▲ +₹{{ "{:,.2f}".format(item_profit) }}
+
+                                    </span>
+
+                                    {% else %}
+
+                                    <span class="loss-pill">
+
+                                        ▼ ₹{{ "{:,.2f}".format(item_profit) }}
+
+                                    </span>
+
+                                    {% endif %}
+
+
+                                </td>
+
+
+                                <td>
+
+
+                                    {% if item_roi >= 0 %}
+
+                                    <strong class="profit-text">
+
+                                        +{{ item_roi|round(2) }}%
+
+                                    </strong>
+
+                                    {% else %}
+
+                                    <strong class="loss-text">
+
+                                        {{ item_roi|round(2) }}%
+
+                                    </strong>
+
+                                    {% endif %}
+
+
+                                </td>
+
+
+                                <td>
+
+
+                                    {% if item_profit > 0 %}
+
+                                    <span class="status-pill positive">
+                                        🟢 Profit
+                                    </span>
+
+                                    {% elif item_profit < 0 %} <span class="status-pill negative">
+                                        🔴 Loss
+                                        </span>
+
+                                        {% else %}
+
+                                        <span class="status-pill neutral">
+                                            🔵 Stable
+                                        </span>
+
+                                        {% endif %}
+
+
+                                </td>
+
+
+                                <td>
+
+                                    <div class="action-buttons">
+
+
+                                        {% if i.id %}
+                                        
+                                        <a href="/edit_investment/{{ i.id }}" class="edit-btn">
+                                            ✏️
+                                        </a>
+                                        
+                                        <form method="POST" action="/delete_investment/{{ i.id }}" style="display:inline;"
+                                            onsubmit="return confirm('Are you sure you want to delete this investment?');">
+                                        
+                                            <button type="submit" class="delete-btn">
+                                                🗑️
+                                            </button>
+                                        
+                                        </form>
+                                        
+                                        {% endif %}
+                                    </div>
+
+                                </td>
+
+
+                            </tr>
+
+
+                            {% endfor %}
+
+
+                        </tbody>
+
+                    </table>
+
+
+                </div>
+
+
+                {% else %}
+
+
+                <div class="empty-state">
+
+                    <div>
+                        📭
+                    </div>
+
+                    <h3>
+                        No Investments Yet
+                    </h3>
+
+                    <p>
+                        Add your first investment to start building your portfolio.
+                    </p>
+
+                </div>
+
+
+                {% endif %}
+
+
+            </div>
+
+
+
+            <!-- =================================================
+             SMART INSIGHTS
+        ================================================== -->
+
+            <div class="section-card">
+
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="section-label">
+                            SMART FINANCE
+                        </span>
+
+                        <h2>
+                            🤖 Portfolio Insights
+                        </h2>
+
+                        <p>
+                            Simple recommendations based on your portfolio.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="recommendation-grid">
+
+
+                    <div class="recommendation-card">
+
+                        <div class="recommendation-icon">
+                            🧩
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Diversify Your Portfolio
+                            </h3>
+
+                            <p>
+                                Spread your investments across different
+                                asset classes to reduce concentration risk.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="recommendation-card">
+
+                        <div class="recommendation-icon">
+                            📅
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Review Monthly
+                            </h3>
+
+                            <p>
+                                Review your portfolio regularly and monitor
+                                investments that consistently underperform.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="recommendation-card">
+
+                        <div class="recommendation-icon">
+                            💎
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Think Long Term
+                            </h3>
+
+                            <p>
+                                Focus on long-term wealth creation instead
+                                of reacting to short-term market changes.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="recommendation-card">
+
+                        <div class="recommendation-icon">
+                            🛡️
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Maintain Emergency Savings
+                            </h3>
+
+                            <p>
+                                Keep sufficient emergency savings before
+                                increasing high-risk investments.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+             PORTFOLIO TIPS
+        ================================================== -->
+
+            <div class="tips-grid">
+
+
+                <div class="tip-card">
+
+                    <div class="tip-number">
+                        01
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Diversify
+                        </h3>
+
+                        <p>
+                            Avoid putting all your money into one asset class.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="tip-card">
+
+                    <div class="tip-number">
+                        02
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Monitor Returns
+                        </h3>
+
+                        <p>
+                            Track ROI and identify your strongest investments.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="tip-card">
+
+                    <div class="tip-number">
+                        03
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Invest Consistently
+                        </h3>
+
+                        <p>
+                            Regular investing can help build wealth over time.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+        </main>
+
+    </div>
+
+
+
+    <!-- =====================================================
+     CHART JS
+====================================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+    <script>
+
+       const assetLabels = {{ asset_labels | tojson }};
+        const assetValues = {{ asset_values | tojson }};
+
+
+        const chartColors = [
+
+            "#6366f1",
+            "#22c55e",
+            "#f59e0b",
+            "#ef4444",
+            "#8b5cf6",
+            "#06b6d4",
+            "#ec4899",
+            "#14b8a6"
+
+        ];
+
+
+        const chartElement =
+            document.getElementById("assetChart");
+
+
+        if (chartElement && assetLabels.length > 0) {
+
+            new Chart(chartElement, {
+
+                type: "doughnut",
+
+                data: {
+
+                    labels: assetLabels,
+
+                    datasets: [{
+
+                        data: assetValues,
+
+                        backgroundColor: chartColors,
+
+                        borderWidth: 4,
+
+                        borderColor: "#ffffff",
+
+                        hoverOffset: 12
+
+                    }]
+
+                },
+
+                options: {
+
+                    responsive: true,
+
+                    maintainAspectRatio: false,
+
+                    cutout: "62%",
+
+                    plugins: {
+
+                        legend: {
+
+                            position: "bottom",
+
+                            labels: {
+
+                                padding: 18,
+
+                                usePointStyle: true,
+
+                                font: {
+
+                                    size: 12
+
+                                }
+
+                            }
+
+                        }
+
+                    }
+
+                }
+
+            });
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>

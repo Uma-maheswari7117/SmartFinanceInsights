@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Investment | Smart Finance Insights</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/investment.css') }}">
+
+    <style>
+        /* =====================================================
+           EDIT PAGE
+        ===================================================== */
+
+        .edit-page {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .edit-card {
+            border-top: 4px solid #6366f1;
+        }
+
+        .edit-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .cancel-btn {
+            height: 50px;
+
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 0 20px;
+
+            border-radius: 11px;
+
+            background: #f1f5f9;
+
+            color: #475569;
+
+            border: 1px solid #e2e8f0;
+
+            text-decoration: none;
+
+            font-size: 13px;
+
+            font-weight: 800;
+
+            transition: 0.25s;
+        }
+
+        .cancel-btn:hover {
+            background: #e2e8f0;
+
+            transform: translateY(-2px);
+        }
+
+        .edit-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+
+            margin-bottom: 25px;
+
+            padding: 15px 18px;
+
+            border-radius: 13px;
+
+            background: #eef2ff;
+
+            border: 1px solid #c7d2fe;
+
+            color: #4338ca;
+
+            font-size: 13px;
+
+            line-height: 1.5;
+        }
+
+        .edit-info-icon {
+            width: 40px;
+            height: 40px;
+
+            flex-shrink: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 10px;
+
+            background: white;
+
+            font-size: 20px;
+        }
+
+        @media (max-width: 750px) {
+
+            .edit-page {
+                max-width: 100%;
+            }
+
+            .edit-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .edit-actions .add-btn,
+            .edit-actions .cancel-btn {
+                width: 100%;
+            }
+
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="layout">
+
+
+        <!-- =====================================================
+             MAIN
+        ====================================================== -->
+
+        <main class="main">
+
+
+            <div class="edit-page">
+
+
+                <!-- =================================================
+                     PAGE HEADER
+                ================================================== -->
+
+                <div class="page-header">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            WEALTH MANAGEMENT
+                        </span>
+
+                        <h1>
+                            ✏️ Edit Investment
+                        </h1>
+
+                        <p>
+                            Update your investment details and portfolio value.
+                        </p>
+
+                    </div>
+
+
+                    <div class="header-actions">
+
+                        <a href="{{ url_for('investment') }}" class="dashboard-btn">
+
+                            📈 Investment Portfolio
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     EDIT CARD
+                ================================================== -->
+
+                <div class="section-card edit-card">
+
+
+                    <!-- =================================================
+                         SECTION HEADER
+                    ================================================== -->
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <span class="section-label">
+                                PORTFOLIO MANAGEMENT
+                            </span>
+
+                            <h2>
+                                ✏️ Update Investment
+                            </h2>
+
+                            <p>
+                                Modify the details of your investment below.
+                            </p>
+
+                        </div>
+
+
+                        <div class="section-heading-icon">
+                            💹
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =================================================
+                         INFORMATION MESSAGE
+                    ================================================== -->
+
+                    <div class="edit-info">
+
+                        <div class="edit-info-icon">
+                            💡
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Editing:
+                            </strong>
+
+                            {{ investment.name }}
+
+                            <br>
+
+                            Update the invested amount or current value
+                            to keep your portfolio calculations accurate.
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =================================================
+                         EDIT FORM
+                    ================================================== -->
+
+                    <form method="POST" class="investment-form">
+
+
+                        <!-- =================================================
+                             INVESTMENT NAME
+                        ================================================== -->
+
+                        <div class="form-group">
+
+                            <label for="name">
+                                Investment Name
+                            </label>
+
+                            <input type="text" id="name" name="name" value="{{ investment.name }}"
+                                placeholder="Example: SBI Mutual Fund" required>
+
+                        </div>
+
+
+
+                        <!-- =================================================
+                             CATEGORY
+                        ================================================== -->
+
+                        <div class="form-group">
+
+                            <label for="category">
+                                Category
+                            </label>
+
+                            <select id="category" name="category" required>
+
+
+                                <option value="Stock" {% if investment.category=="Stock" %} selected {% endif %}>
+                                    📈 Stock
+                                </option>
+
+
+                                <option value="Mutual Fund" {% if investment.category=="Mutual Fund" %} selected {%
+                                    endif %}>
+                                    💼 Mutual Fund
+                                </option>
+
+
+                                <option value="Gold" {% if investment.category=="Gold" %} selected {% endif %}>
+                                    🪙 Gold
+                                </option>
+
+
+                                <option value="Crypto" {% if investment.category=="Crypto" %} selected {% endif %}>
+                                    ₿ Crypto
+                                </option>
+
+
+                                <option value="Fixed Deposit" {% if investment.category=="Fixed Deposit" %} selected {%
+                                    endif %}>
+                                    🏦 Fixed Deposit
+                                </option>
+
+
+                                <option value="Real Estate" {% if investment.category=="Real Estate" %} selected {%
+                                    endif %}>
+                                    🏠 Real Estate
+                                </option>
+
+
+                                <option value="PPF" {% if investment.category=="PPF" %} selected {% endif %}>
+                                    🛡️ PPF
+                                </option>
+
+
+                            </select>
+
+                        </div>
+
+
+
+                        <!-- =================================================
+                             INVESTED AMOUNT
+                        ================================================== -->
+
+                        <div class="form-group">
+
+                            <label for="invested_amount">
+                                Invested Amount
+                            </label>
+
+
+                            <div class="currency-input">
+
+                                <span>
+                                    ₹
+                                </span>
+
+
+                                <input type="number" id="invested_amount" name="invested_amount"
+                                    value="{{ investment.invested_amount|float }}" min="1" step="0.01" required>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- =================================================
+                             CURRENT VALUE
+                        ================================================== -->
+
+                        <div class="form-group">
+
+                            <label for="current_value">
+                                Current Value
+                            </label>
+
+
+                            <div class="currency-input">
+
+                                <span>
+                                    ₹
+                                </span>
+
+
+                                <input type="number" id="current_value" name="current_value"
+                                    value="{{ investment.current_value|float }}" min="0" step="0.01" required>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- =================================================
+                             BUTTONS
+                        ================================================== -->
+
+                        <div class="edit-actions">
+
+
+                            <button type="submit" class="add-btn">
+
+                                💾 Save Changes
+
+                            </button>
+
+
+                            <a href="{{ url_for('investment') }}" class="cancel-btn">
+
+                                ✖ Cancel
+
+                            </a>
+
+
+                        </div>
+
+
+                    </form>
+
+
+                </div>
+
+
+
+                <!-- =================================================
+                     CURRENT INVESTMENT SUMMARY
+                ================================================== -->
+
+                <div class="section-card">
+
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <span class="section-label">
+                                CURRENT DETAILS
+                            </span>
+
+                            <h2>
+                                📊 Investment Summary
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="summary-grid" style="margin-bottom:0;">
+
+
+                        <!-- INVESTED -->
+
+                        <div class="summary-card">
+
+                            <div class="summary-icon blue">
+                                💰
+                            </div>
+
+                            <div>
+
+                                <span>
+                                    Invested Amount
+                                </span>
+
+                                <h2>
+                                    ₹{{ "{:,.2f}".format(investment.invested_amount|float) }}
+                                </h2>
+
+                                <small>
+                                    Original capital
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- CURRENT -->
+
+                        <div class="summary-card">
+
+                            <div class="summary-icon purple">
+                                📊
+                            </div>
+
+                            <div>
+
+                                <span>
+                                    Current Value
+                                </span>
+
+                                <h2>
+                                    ₹{{ "{:,.2f}".format(investment.current_value|float) }}
+                                </h2>
+
+                                <small>
+                                    Current portfolio value
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- PROFIT -->
+
+                        <div class="summary-card">
+
+                            <div class="summary-icon green">
+                                🚀
+                            </div>
+
+                            <div>
+
+                                <span>
+                                    Profit / Loss
+                                </span>
+
+
+                                {% set invested =
+                                investment.invested_amount|float %}
+
+                                {% set current =
+                                investment.current_value|float %}
+
+                                {% set item_profit =
+                                current - invested %}
+
+
+                                <h2 class="
+                                    {% if item_profit >= 0 %}
+                                        profit-text
+                                    {% else %}
+                                        loss-text
+                                    {% endif %}
+                                ">
+
+                                    {% if item_profit >= 0 %}
+
+                                    +₹{{ "{:,.2f}".format(item_profit) }}
+
+                                    {% else %}
+
+                                    ₹{{ "{:,.2f}".format(item_profit) }}
+
+                                    {% endif %}
+
+                                </h2>
+
+                                <small>
+                                    Current gain/loss
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- ROI -->
+
+                        <div class="summary-card">
+
+                            <div class="summary-icon orange">
+                                ⭐
+                            </div>
+
+                            <div>
+
+                                <span>
+                                    ROI
+                                </span>
+
+
+                                {% if invested > 0 %}
+
+                                {% set item_roi =
+                                ((item_profit / invested) * 100) %}
+
+                                {% else %}
+
+                                {% set item_roi = 0 %}
+
+                                {% endif %}
+
+
+                                <h2 class="
+                                    {% if item_roi >= 0 %}
+                                        profit-text
+                                    {% else %}
+                                        loss-text
+                                    {% endif %}
+                                ">
+
+                                    {{ item_roi|round(2) }}%
+
+                                </h2>
+
+                                <small>
+                                    Investment return
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </main>
+
+
+    </div>
+
+
+</body>
+
+</html>  

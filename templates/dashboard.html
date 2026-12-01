@@ -1,0 +1,2123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Smart Finance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+
+<body>
+
+    <div class="app-layout">
+
+
+        <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+        <aside class="sidebar" id="sidebar">
+            
+        <h2>💰 Smart Finance</h2>
+        
+        {% include '_sidebar.html' %}
+
+        </aside>
+
+
+
+        <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+        <main class="main-content">
+
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+                <button class="mobile-menu" onclick="toggleSidebar()">
+                    ☰
+                </button>
+
+
+                <div class="welcome">
+
+                    <span class="breadcrumb">
+                        FINANCIAL OVERVIEW
+                    </span>
+
+                    <h1>
+                        👋 Welcome, {{ name }}
+                    </h1>
+
+                    <p>
+                        Here's your complete financial overview.
+                    </p>
+
+                </div>
+
+
+                <div class="topbar-actions">
+
+                    <a href="/add_transaction" class="primary-btn">
+
+                        ＋ Add Transaction
+
+                    </a>
+
+                    <a href="/reports" class="secondary-btn">
+
+                        📑 Reports
+
+                    </a>
+
+                </div>
+
+            </header>
+
+
+
+            <!-- =====================================================
+             SUMMARY CARDS
+        ====================================================== -->
+
+            <section class="summary-grid">
+
+
+                <!-- INCOME -->
+
+                <div class="summary-card income-card">
+
+                    <div class="summary-top">
+
+                        <div class="summary-icon">
+                            💰
+                        </div>
+
+                        <span class="trend positive">
+                            ↑ Income
+                        </span>
+
+                    </div>
+
+                    <p>Total Income</p>
+
+                    <h2>
+                        ₹{{ income|default(0) }}
+                    </h2>
+
+                    <span class="summary-description">
+                        Monthly earnings
+                    </span>
+
+                </div>
+
+
+                <!-- EXPENSE -->
+
+                <div class="summary-card expense-card">
+
+                    <div class="summary-top">
+
+                        <div class="summary-icon">
+                            💸
+                        </div>
+
+                        <span class="trend negative">
+                            ↓ Expense
+                        </span>
+
+                    </div>
+
+                    <p>Total Expense</p>
+
+                    <h2>
+                        ₹{{ expense|default(0) }}
+                    </h2>
+
+                    <span class="summary-description">
+                        Total spending
+                    </span>
+
+                </div>
+
+
+                <!-- BALANCE -->
+
+                <div class="summary-card balance-card">
+
+                    <div class="summary-top">
+
+                        <div class="summary-icon">
+                            💳
+                        </div>
+
+                        <span class="trend neutral">
+                            Balance
+                        </span>
+
+                    </div>
+
+                    <p>Available Balance</p>
+
+                    <h2>
+                        ₹{{ balance|default(0) }}
+                    </h2>
+
+                    <span class="summary-description">
+                        Current available funds
+                    </span>
+
+                </div>
+
+
+                <!-- INVESTMENT -->
+
+                <div class="summary-card investment-card">
+
+                    <div class="summary-top">
+
+                        <div class="summary-icon">
+                            📈
+                        </div>
+
+                        <span class="trend positive">
+                            Portfolio
+                        </span>
+
+                    </div>
+
+                    <p>Portfolio Value</p>
+
+                    <h2>
+                        ₹{{ portfolio_value|default(0) }}
+                    </h2>
+
+                    <span class="summary-description">
+                        Current investment value
+                    </span>
+
+                </div>
+
+
+                <!-- ROI -->
+
+                <div class="summary-card roi-card">
+
+                    <div class="summary-top">
+
+                        <div class="summary-icon">
+                            🚀
+                        </div>
+
+                        <span class="trend positive">
+                            Returns
+                        </span>
+
+                    </div>
+
+                    <p>Investment ROI</p>
+
+                    <h2>
+                        {{ roi|default(0) }}%
+                    </h2>
+
+                    <span class="summary-description">
+                        Overall investment return
+                    </span>
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =====================================================
+             INTELLIGENCE CARDS
+        ====================================================== -->
+
+            <section class="intelligence-grid">
+
+
+                <!-- FINANCIAL HEALTH -->
+
+                <div class="widget health-widget">
+
+                    <div class="widget-heading">
+
+                        <div>
+
+                            <span class="widget-label">
+                                FINANCIAL HEALTH
+                            </span>
+
+                            <h2>
+                                ❤️ Financial Health
+                            </h2>
+
+                        </div>
+
+                        <span class="widget-menu">
+                            ⋮
+                        </span>
+
+                    </div>
+
+
+                    <div class="health-content">
+
+                        <div class="health-circle">
+
+                            <div class="health-score">
+
+                                {{ health_score|default(0) }}
+
+                                <span>/100</span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="health-info">
+
+                            {% if health_score|default(0) >= 80 %}
+
+                            <strong class="health-good">
+                                Excellent
+                            </strong>
+
+                            <p>
+                                Your finances are in excellent condition.
+                            </p>
+
+                            {% elif health_score|default(0) >= 60 %}
+
+                            <strong class="health-good">
+                                Good
+                            </strong>
+
+                            <p>
+                                Your financial position is healthy.
+                            </p>
+
+                            {% elif health_score|default(0) >= 40 %}
+
+                            <strong class="health-average">
+                                Fair
+                            </strong>
+
+                            <p>
+                                There is room for financial improvement.
+                            </p>
+
+                            {% else %}
+
+                            <strong class="health-poor">
+                                Needs Attention
+                            </strong>
+
+                            <p>
+                                Consider reducing expenses and increasing savings.
+                            </p>
+
+                            {% endif %}
+
+
+                            <a href="/financial_health" class="small-link">
+
+                                View Financial Health →
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- BUDGET -->
+
+                <div class="widget">
+
+                    <div class="widget-heading">
+
+                        <div>
+
+                            <span class="widget-label">
+                                SMART RECOMMENDATION
+                            </span>
+
+                            <h2>
+                                💡 Budget Plan
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="recommendation-box">
+
+                        <div class="recommend-icon">
+                            💰
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Recommended Saving
+                            </span>
+
+                            <strong>
+                                ₹{{ recommended_saving|default(0) }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="recommendation-box">
+
+                        <div class="recommend-icon expense-rec">
+                            💸
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Maximum Expense
+                            </span>
+
+                            <strong>
+                                ₹{{ recommended_expense|default(0) }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <a href="/budget" class="widget-link">
+
+                        Manage Budget →
+
+                    </a>
+
+                </div>
+
+
+
+                <!-- NOTIFICATIONS -->
+
+                <div class="widget notification-widget">
+
+                    <div class="widget-heading">
+
+                        <div>
+
+                            <span class="widget-label">
+                                ALERT CENTER
+                            </span>
+
+                            <h2>
+                                🔔 Notifications
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="notification-count">
+
+                        <strong>
+                            {{ notifications|length if notifications else 0 }}
+                        </strong>
+
+                        <span>
+                            Active alerts
+                        </span>
+
+                    </div>
+
+
+                    <p>
+                        Stay updated with important financial activities.
+                    </p>
+
+
+                    <a href="/notifications" class="widget-link">
+
+                        View Notifications →
+
+                    </a>
+
+                </div>
+
+
+
+                <!-- AI INSIGHTS -->
+
+                <div class="widget ai-widget">
+
+                    <div class="widget-heading">
+
+                        <div>
+
+                            <span class="widget-label">
+                                SMART INTELLIGENCE
+                            </span>
+
+                            <h2>
+                                🤖 AI Financial Insights
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    {% if insights %}
+
+                    <ul class="ai-list">
+
+                        {% for tip in insights[:4] %}
+
+                        <li>
+
+                            <span class="ai-bullet">
+                                ✦
+                            </span>
+
+                            <span>
+                                {{ tip }}
+                            </span>
+
+                        </li>
+
+                        {% endfor %}
+
+                    </ul>
+
+                    {% else %}
+
+                    <p class="empty-text">
+                        Add more transactions to receive personalized
+                        financial insights.
+                    </p>
+
+                    {% endif %}
+
+
+                    <a href="/finance_chat" class="widget-link">
+
+                        Ask AI Assistant →
+
+                    </a>
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =====================================================
+             CHARTS
+        ====================================================== -->
+
+            <section class="charts-grid">
+
+
+                <!-- INCOME EXPENSE -->
+
+                <div class="dashboard-panel large-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <span class="panel-label">
+                                CASH FLOW
+                            </span>
+
+                            <h2>
+                                📊 Income vs Expense
+                            </h2>
+
+                            <p>
+                                Compare your current income and spending.
+                            </p>
+
+                        </div>
+
+
+                        <div class="chart-summary">
+
+                            <div>
+
+                                <span class="chart-dot income-dot"></span>
+
+                                Income
+
+                                <strong>
+                                    ₹{{ income|default(0) }}
+                                </strong>
+
+                            </div>
+
+                            <div>
+
+                                <span class="chart-dot expense-dot"></span>
+
+                                Expense
+
+                                <strong>
+                                    ₹{{ expense|default(0) }}
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="chart-container">
+
+                        <canvas id="incomeExpenseChart"></canvas>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- SPENDING -->
+
+                <div class="dashboard-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <span class="panel-label">
+                                EXPENSE BREAKDOWN
+                            </span>
+
+                            <h2>
+                                🥧 Spending Analysis
+                            </h2>
+
+                            <p>
+                                Where your money is going.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="spending-chart">
+
+                        <canvas id="spendingChart"></canvas>
+
+                    </div>
+
+
+                    <div class="category-list">
+
+                        {% set chart_colors = [
+                        '#2563eb',
+                        '#16a34a',
+                        '#f59e0b',
+                        '#ef4444',
+                        '#7c3aed',
+                        '#0891b2'
+                        ] %}
+
+
+                        {% for i in range(category_labels|length) %}
+
+                        <div class="category-item">
+
+                            <div>
+
+                                <span class="category-dot"
+                                    style="background:{{ chart_colors[i % chart_colors|length] }};">
+                                </span>
+
+                                <span>
+                                    {{ category_labels[i] }}
+                                </span>
+
+                            </div>
+
+                            <strong>
+                                ₹{{ category_values[i] }}
+                            </strong>
+
+                        </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =====================================================
+             RECENT TRANSACTIONS
+        ====================================================== -->
+
+            <section class="dashboard-panel transactions-panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <span class="panel-label">
+                            ACTIVITY
+                        </span>
+
+                        <h2>
+                            💰 Recent Transactions
+                        </h2>
+
+                        <p>
+                            Your latest financial activity.
+                        </p>
+
+                    </div>
+
+
+                    <a href="/add_transaction" class="panel-action">
+
+                        ＋ Add Transaction
+
+                    </a>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table class="finance-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Date</th>
+
+                                <th>Transaction</th>
+
+                                <th>Category</th>
+
+                                <th>Amount</th>
+
+                                <th>Type</th>
+
+                                <th>Action</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {% if transactions %}
+
+                            {% for t in transactions[:10] %}
+
+                            <tr>
+
+                                <td>
+
+                                    {{ t.date.strftime('%d %b %Y')
+                                    if t.date else '-' }}
+
+                                </td>
+
+
+                                <td>
+
+                                    <div class="transaction-name">
+
+                                        <span class="transaction-icon">
+                                            {% if t.type == "Income" %}
+                                            💰
+                                            {% else %}
+                                            💸
+                                            {% endif %}
+                                        </span>
+
+                                        <strong>
+                                            {{ t.title }}
+                                        </strong>
+
+                                    </div>
+
+                                </td>
+
+
+                                <td>
+
+                                    <span class="category-badge">
+                                        {{ t.category or "General" }}
+                                    </span>
+
+                                </td>
+
+
+                                <td>
+
+                                    <strong>
+                                        ₹{{ t.amount }}
+                                    </strong>
+
+                                </td>
+
+
+                                <td>
+
+                                    {% if t.type == "Income" %}
+
+                                    <span class="income-badge">
+                                        ↑ Income
+                                    </span>
+
+                                    {% else %}
+
+                                    <span class="expense-badge">
+                                        ↓ Expense
+                                    </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <td>
+
+                                    <div class="table-actions">
+
+                                        <a href="/edit_transaction/{{ t.id }}" class="edit-link">
+
+                                            Edit
+
+                                        </a>
+
+                                        <a href="/delete_transaction/{{ t.id }}" class="delete-link"
+                                            onclick="return confirm('Delete this transaction?')">
+
+                                            Delete
+
+                                        </a>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                            {% else %}
+
+                            <tr>
+
+                                <td colspan="6" class="empty-table">
+
+                                    No transactions available.
+
+                                </td>
+
+                            </tr>
+
+                            {% endif %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =====================================================
+             BILLS + GOALS
+        ====================================================== -->
+
+            <section class="two-column-grid">
+
+
+                <!-- BILLS -->
+
+                <div class="dashboard-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <span class="panel-label">
+                                FINANCIAL COMMITMENTS
+                            </span>
+
+                            <h2>
+                                🧾 Bills & Subscriptions
+                            </h2>
+
+                            <p>
+                                Keep track of recurring payments.
+                            </p>
+
+                        </div>
+
+
+                        <a href="/bills" class="panel-action">
+
+                            View All
+
+                        </a>
+
+                    </div>
+
+
+                    <div class="bill-summary">
+
+                        <div class="bill-summary-card">
+
+                            <span class="bill-summary-icon">
+                                🧾
+                            </span>
+
+                            <div>
+
+                                <small>
+                                    Monthly Bills
+                                </small>
+
+                                <strong>
+                                    ₹{{ monthly_total|default(0) }}
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="bill-summary-card">
+
+                            <span class="bill-summary-icon purple">
+                                🔄
+                            </span>
+
+                            <div>
+
+                                <small>
+                                    Subscriptions
+                                </small>
+
+                                <strong>
+                                    {{ subscription_count|default(0) }}
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="bill-summary-card">
+
+                            <span class="bill-summary-icon orange">
+                                ⏰
+                            </span>
+
+                            <div>
+
+                                <small>
+                                    Due Payments
+                                </small>
+
+                                <strong>
+                                    {{ due_count|default(0) }}
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="commitment-note">
+
+                        💡 Your recurring payments should be considered
+                        before creating a new monthly budget.
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- GOALS -->
+
+                <div class="dashboard-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <span class="panel-label">
+                                FUTURE PLANNING
+                            </span>
+
+                            <h2>
+                                🎯 Financial Goals
+                            </h2>
+
+                            <p>
+                                Track your progress towards your goals.
+                            </p>
+
+                        </div>
+
+
+                        <a href="/goals" class="panel-action">
+
+                            Manage Goals
+
+                        </a>
+
+                    </div>
+
+
+                    {% if goals %}
+
+                    <div class="goal-list">
+
+                        {% for g in goals[:4] %}
+
+                        {% set percentage =
+                        ((g.saved_amount / g.target_amount) * 100)
+                        if g.target_amount else 0 %}
+
+                        {% if percentage > 100 %}
+                        {% set percentage = 100 %}
+                        {% endif %}
+
+
+                        <div class="goal-item">
+
+                            <div class="goal-heading">
+
+                                <strong>
+                                    {{ g.name }}
+                                </strong>
+
+                                <span>
+                                    {{ percentage|round(1) }}%
+                                </span>
+
+                            </div>
+
+
+                            <div class="progress-track">
+
+                                <div class="progress-fill" style="width:{{ percentage }}%;">
+                                </div>
+
+                            </div>
+
+
+                            <div class="goal-amount">
+
+                                ₹{{ g.saved_amount }}
+
+                                <span>
+                                    of ₹{{ g.target_amount }}
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                    {% else %}
+
+                    <div class="empty-goals">
+
+                        <span>
+                            🎯
+                        </span>
+
+                        <p>
+                            No financial goals created yet.
+                        </p>
+
+                        <a href="/goals">
+                            Create your first goal →
+
+                        </a>
+
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =====================================================
+             ASSET ALLOCATION
+        ====================================================== -->
+
+            <section class="dashboard-panel asset-panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <span class="panel-label">
+                            INVESTMENT PORTFOLIO
+                        </span>
+
+                        <h2>
+                            📊 Asset Allocation
+                        </h2>
+
+                        <p>
+                            Understand how your investments are distributed.
+                        </p>
+
+                    </div>
+
+
+                    <div class="portfolio-value">
+
+                        <small>
+                            Total Portfolio
+                        </small>
+
+                        <strong>
+                            ₹{{ total_value|default(0) }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="asset-layout">
+
+
+                    <div class="asset-chart">
+
+                        <canvas id="assetChart"></canvas>
+
+                    </div>
+
+
+                    <div class="asset-details">
+
+                        {% for i in range(asset_labels|length) %}
+
+                        {% set percentage =
+                        ((asset_values[i] / total_value) * 100)
+                        if total_value else 0 %}
+
+
+                        <div class="asset-row">
+
+                            <div class="asset-name">
+
+                                <span class="asset-dot" style="background:{{ chart_colors[i % chart_colors|length] }};">
+                                </span>
+
+                                <strong>
+                                    {{ asset_labels[i] }}
+                                </strong>
+
+                            </div>
+
+
+                            <div class="asset-value">
+
+                                <strong>
+                                    ₹{{ asset_values[i] }}
+                                </strong>
+
+                                <span>
+                                    {{ percentage|round(1) }}%
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =====================================================
+             INVESTMENTS + RISK
+        ====================================================== -->
+
+            <section class="two-column-grid">
+
+
+                <!-- INVESTMENTS -->
+
+                <div class="dashboard-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <span class="panel-label">
+                                PORTFOLIO
+                            </span>
+
+                            <h2>
+                                📈 Top Investments
+                            </h2>
+
+                        </div>
+
+
+                        <a href="/investment" class="panel-action">
+
+                            View Portfolio
+
+                        </a>
+
+                    </div>
+
+
+                    <div class="investment-list">
+
+                        {% if investments %}
+
+                        {% for inv in investments[:5] %}
+
+                        {% set profit =
+                        inv.current_value - inv.invested_amount %}
+
+                        {% set investment_roi =
+                        (profit / inv.invested_amount * 100)
+                        if inv.invested_amount else 0 %}
+
+
+                        <div class="investment-row">
+
+                            <div class="investment-name">
+
+                                <span class="investment-icon">
+                                    📈
+                                </span>
+
+                                <div>
+
+                                    <strong>
+                                        {{ inv.name }}
+                                    </strong>
+
+                                    <small>
+                                        {{ inv.category or "Investment" }}
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="investment-values">
+
+                                <span>
+                                    ₹{{ inv.current_value }}
+                                </span>
+
+
+                                {% if profit >= 0 %}
+
+                                <strong class="profit">
+                                    +{{ investment_roi|round(2) }}%
+                                </strong>
+
+                                {% else %}
+
+                                <strong class="loss">
+                                    {{ investment_roi|round(2) }}%
+                                </strong>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+                        {% endfor %}
+
+                        {% else %}
+
+                        <div class="empty-text">
+                            No investments available.
+                        </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- RISK -->
+
+                <div class="dashboard-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <span class="panel-label">
+                                RISK ANALYSIS
+                            </span>
+
+                            <h2>
+                                ⚠ Investment Risk
+                            </h2>
+
+                            <p>
+                                Distribution of your portfolio risk.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="risk-list">
+
+
+                        <div class="risk-item">
+
+                            <div class="risk-title">
+
+                                <span class="risk-dot low"></span>
+
+                                <span>
+                                    Low Risk
+                                </span>
+
+                                <strong>
+                                    ₹{{ low_risk|default(0) }}
+                                </strong>
+
+                            </div>
+
+                            <div class="risk-bar">
+
+                                <div class="risk-fill low-fill">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="risk-item">
+
+                            <div class="risk-title">
+
+                                <span class="risk-dot medium"></span>
+
+                                <span>
+                                    Medium Risk
+                                </span>
+
+                                <strong>
+                                    ₹{{ medium_risk|default(0) }}
+                                </strong>
+
+                            </div>
+
+                            <div class="risk-bar">
+
+                                <div class="risk-fill medium-fill">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="risk-item">
+
+                            <div class="risk-title">
+
+                                <span class="risk-dot high"></span>
+
+                                <span>
+                                    High Risk
+                                </span>
+
+                                <strong>
+                                    ₹{{ high_risk|default(0) }}
+                                </strong>
+
+                            </div>
+
+                            <div class="risk-bar">
+
+                                <div class="risk-fill high-fill">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div class="risk-note">
+
+                        💡 Diversifying across different asset classes
+                        can help manage portfolio risk.
+
+                    </div>
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =====================================================
+             FOOTER
+        ====================================================== -->
+
+            <footer class="dashboard-footer">
+
+                <strong>
+                    💰 Smart Finance Insights
+                </strong>
+
+                <span>•</span>
+
+                <span>
+                    Your money. Your goals. Your future.
+                </span>
+
+                <span>•</span>
+
+                <span>
+                    © 2026
+                </span>
+
+            </footer>
+
+
+        </main>
+
+    </div>
+
+
+
+    <!-- =====================================================
+     JAVASCRIPT
+====================================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <script>
+
+        /* =========================================================
+           SIDEBAR
+        ========================================================= */
+
+        function toggleSidebar() {
+
+            const sidebar = document.getElementById("sidebar");
+
+            if (sidebar) {
+                sidebar.classList.toggle("show");
+            }
+
+        }
+
+
+        /* =========================================================
+           DATA FROM FLASK / JINJA
+        ========================================================= */
+
+        const incomeValue = {{ income|default (0) | tojson }};
+        const expenseValue = {{ expense|default (0) | tojson }};
+
+        const categoryLabels = {{ category_labels|default ([]) | tojson }};
+        const categoryValues = {{ category_values|default ([]) | tojson }};
+
+        const assetLabels = {{ asset_labels|default ([]) | tojson }};
+        const assetValues = {{ asset_values|default ([]) | tojson }};
+
+
+        /* =========================================================
+           CHART COLORS
+        ========================================================= */
+
+        const chartColors = [
+            "#2563eb",
+            "#22c55e",
+            "#f59e0b",
+            "#ef4444",
+            "#8b5cf6",
+            "#06b6d4",
+            "#ec4899",
+            "#14b8a6"
+        ];
+
+
+        /* =========================================================
+           INCOME VS EXPENSE CHART
+        ========================================================= */
+
+        const incomeExpenseCanvas =
+            document.getElementById("incomeExpenseChart");
+
+        if (incomeExpenseCanvas) {
+
+            new Chart(incomeExpenseCanvas, {
+
+                type: "bar",
+
+                data: {
+
+                    labels: [
+                        "Income",
+                        "Expense"
+                    ],
+
+                    datasets: [
+
+                        {
+                            label: "Income",
+                            data: [incomeValue, 0],
+
+                            backgroundColor: "#22c55e",
+
+                            borderRadius: 10,
+
+                            barThickness: 55
+                        },
+
+                        {
+                            label: "Expense",
+                            data: [0, expenseValue],
+
+                            backgroundColor: "#ef4444",
+
+                            borderRadius: 10,
+
+                            barThickness: 55
+                        }
+
+                    ]
+
+                },
+
+                options: {
+
+                    responsive: true,
+
+                    maintainAspectRatio: false,
+
+                    plugins: {
+
+                        legend: {
+                            position: "bottom"
+                        }
+
+                    },
+
+                    scales: {
+
+                        y: {
+
+                            beginAtZero: true,
+
+                            ticks: {
+
+                                callback: function (value) {
+
+                                    return "₹" + value;
+
+                                }
+
+                            }
+
+                        }
+
+                    }
+
+                }
+
+            });
+
+        }
+
+
+        /* =========================================================
+           SPENDING ANALYSIS CHART
+        ========================================================= */
+
+        const spendingCanvas =
+            document.getElementById("spendingChart");
+
+        if (spendingCanvas) {
+
+            new Chart(spendingCanvas, {
+
+                type: "doughnut",
+
+                data: {
+
+                    labels: categoryLabels,
+
+                    datasets: [
+
+                        {
+
+                            data: categoryValues,
+
+                            backgroundColor: chartColors,
+
+                            borderWidth: 3,
+
+                            borderColor: "#ffffff",
+
+                            hoverOffset: 8
+
+                        }
+
+                    ]
+
+                },
+
+                options: {
+
+                    responsive: true,
+
+                    maintainAspectRatio: false,
+
+                    cutout: "62%",
+
+                    plugins: {
+
+                        legend: {
+
+                            position: "bottom"
+
+                        }
+
+                    }
+
+                }
+
+            });
+
+        }
+
+
+        /* =========================================================
+           ASSET ALLOCATION CHART
+        ========================================================= */
+
+        const assetCanvas =
+            document.getElementById("assetChart");
+
+        if (assetCanvas) {
+
+            new Chart(assetCanvas, {
+
+                type: "doughnut",
+
+                data: {
+
+                    labels: assetLabels,
+
+                    datasets: [
+
+                        {
+
+                            data: assetValues,
+
+                            backgroundColor: chartColors,
+
+                            borderWidth: 3,
+
+                            borderColor: "#ffffff",
+
+                            hoverOffset: 8
+
+                        }
+
+                    ]
+
+                },
+
+                options: {
+
+                    responsive: true,
+
+                    maintainAspectRatio: false,
+
+                    cutout: "60%",
+
+                    plugins: {
+
+                        legend: {
+
+                            display: false
+
+                        }
+
+                    }
+
+                }
+
+            });
+
+        }
+
+
+        /* =========================================================
+           TRANSACTION FILTER
+        ========================================================= */
+
+        function filterTransactions() {
+
+            const searchInput =
+                document.getElementById("searchInput");
+
+            const typeFilter =
+                document.getElementById("typeFilter");
+
+            if (!searchInput || !typeFilter) {
+                return;
+            }
+
+            const search =
+                searchInput.value.toLowerCase().trim();
+
+            const selectedType =
+                typeFilter.value;
+
+            const rows =
+                document.querySelectorAll(".transaction-row");
+
+            rows.forEach(function (row) {
+
+                const text =
+                    row.innerText.toLowerCase();
+
+                const type =
+                    row.dataset.type || "";
+
+                const matchesSearch =
+                    text.includes(search);
+
+                const matchesType =
+                    selectedType === "all" ||
+                    type === selectedType;
+
+                if (
+                    matchesSearch &&
+                    matchesType
+                ) {
+
+                    row.style.display = "";
+
+                } else {
+
+                    row.style.display = "none";
+
+                }
+
+            });
+
+        }
+
+
+        /* =========================================================
+           FILTER EVENT LISTENERS
+        ========================================================= */
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                const searchInput =
+                    document.getElementById("searchInput");
+
+                const typeFilter =
+                    document.getElementById("typeFilter");
+
+                if (searchInput) {
+
+                    searchInput.addEventListener(
+                        "keyup",
+                        filterTransactions
+                    );
+
+                }
+
+                if (typeFilter) {
+
+                    typeFilter.addEventListener(
+                        "change",
+                        filterTransactions
+                    );
+
+                }
+
+            }
+        );
+
+    </script>
+    <!-- =====================================================
+         MINI AI FINANCE ASSISTANT
+    ====================================================== -->
+    
+    <div class="mini-ai">
+    
+        <!-- Floating Button -->
+        <button class="ai-float-btn" onclick="toggleAIChat()">
+            🤖
+        </button>
+    
+    
+        <!-- Chat Box -->
+        <div class="ai-chat-box" id="aiChatBox">
+    
+            <div class="ai-chat-header">
+    
+                <div class="ai-title">
+    
+                    <div class="ai-avatar">
+                        🤖
+                    </div>
+    
+                    <div>
+                        <strong>AI Finance Assistant</strong>
+                        <small>Smart financial guidance</small>
+                    </div>
+    
+                </div>
+    
+                <button class="ai-close" onclick="toggleAIChat()">
+                    ×
+                </button>
+    
+            </div>
+    
+    
+            <div class="ai-chat-body" id="aiChatBody">
+    
+                <div class="ai-message bot-message">
+    
+                    👋 Hi {{ name }}!
+    
+                    <br><br>
+    
+                    I'm your Smart Finance AI Assistant.
+                    Ask me about your spending, savings,
+                    budget or investments.
+    
+                </div>
+    
+            </div>
+    
+    
+            <!-- Quick Questions -->
+    
+            <div class="ai-quick-actions">
+    
+                <button onclick="askAI('How can I save more money?')">
+                    💰 Saving Tips
+                </button>
+    
+                <button onclick="askAI('Analyze my expenses')">
+                    📊 Expenses
+                </button>
+    
+                <button onclick="askAI('Give me investment advice')">
+                    📈 Investments
+                </button>
+    
+            </div>
+    
+    
+            <!-- Input -->
+    
+            <div class="ai-input-area">
+    
+                <input type="text" id="aiInput" placeholder="Ask your finance question..." onkeydown="handleAIKey(event)">
+    
+                <button onclick="sendAIMessage()">
+                    ➤
+                </button>
+    
+            </div>
+    
+        </div>
+    
+    </div>
+<script>
+
+    /* =========================================================
+       MINI AI CHAT
+    ========================================================= */
+
+    function toggleAIChat() {
+
+        const chat =
+            document.getElementById("aiChatBox");
+
+        if (chat) {
+
+            chat.classList.toggle("show");
+
+        }
+
+    }
+
+
+    /* =========================================================
+       ENTER KEY
+    ========================================================= */
+
+    function handleAIKey(event) {
+
+        if (event.key === "Enter") {
+
+            sendAIMessage();
+
+        }
+
+    }
+
+
+    /* =========================================================
+       SEND MESSAGE
+    ========================================================= */
+
+    function sendAIMessage() {
+
+        const input =
+            document.getElementById("aiInput");
+
+        const message =
+            input.value.trim();
+
+        if (!message) {
+            return;
+        }
+
+
+        addAIMessage(
+            message,
+            "user-message"
+        );
+
+        input.value = "";
+
+
+        /* Temporary response */
+
+        setTimeout(function () {
+
+            generateAIResponse(message);
+
+        }, 500);
+
+    }
+
+
+    /* =========================================================
+       QUICK QUESTIONS
+    ========================================================= */
+
+    function askAI(question) {
+
+        const input =
+            document.getElementById("aiInput");
+
+        input.value = question;
+
+        sendAIMessage();
+
+    }
+
+
+    /* =========================================================
+       ADD MESSAGE
+    ========================================================= */
+
+    function addAIMessage(
+        message,
+        className
+    ) {
+
+        const chatBody =
+            document.getElementById("aiChatBody");
+
+        const messageDiv =
+            document.createElement("div");
+
+        messageDiv.className =
+            "ai-message " + className;
+
+        messageDiv.innerHTML =
+            message;
+
+        chatBody.appendChild(messageDiv);
+
+        chatBody.scrollTop =
+            chatBody.scrollHeight;
+
+    }
+
+
+    /* =========================================================
+       BASIC AI RESPONSE
+    ========================================================= */
+
+    function generateAIResponse(message) {
+
+        const text =
+            message.toLowerCase();
+
+
+        let response =
+            "";
+
+
+        if (
+            text.includes("save") ||
+            text.includes("saving")
+        ) {
+
+            response =
+                "💰 Try to save at least 20% of your monthly income. " +
+                "Review your recurring expenses and reduce unnecessary subscriptions.";
+
+        }
+
+
+        else if (
+            text.includes("expense") ||
+            text.includes("spending")
+        ) {
+
+            response =
+                "📊 Review your highest spending categories first. " +
+                "Reducing unnecessary expenses can improve your monthly balance.";
+
+        }
+
+
+        else if (
+            text.includes("budget")
+        ) {
+
+            response =
+                "💡 A simple approach is the 50/30/20 rule: " +
+                "50% needs, 30% wants and 20% savings.";
+
+        }
+
+
+        else if (
+            text.includes("investment") ||
+            text.includes("invest")
+        ) {
+
+            response =
+                "📈 Consider diversification instead of putting all your money " +
+                "into one investment. Your risk level and financial goals should guide your choices.";
+
+        }
+
+
+        else if (
+            text.includes("balance")
+        ) {
+
+            response =
+                "💳 Keep an emergency fund and make sure your monthly expenses " +
+                "are comfortably below your income.";
+
+        }
+
+
+        else {
+
+            response =
+                "🤖 I can help with budgeting, savings, expenses, " +
+                "investments and financial planning. Try asking me about one of these.";
+
+        }
+
+
+        addAIMessage(
+            response,
+            "bot-message"
+        );
+
+    }
+
+</script>
+</body>
+
+</html>
